@@ -24,6 +24,7 @@ import urllib.parse
 import urllib.error
 import uuid
 from collections import deque
+from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timezone
 from http.server import HTTPServer, SimpleHTTPRequestHandler
 from pathlib import Path
@@ -85,6 +86,14 @@ QUEUE_DELAY_SECONDS = int(_DEV_VARS.get("MD_EDITOR_PUBLISH_DELAY_SECONDS", "60")
 # 2026-11-17 发布提速：批量发布时每条只写 D1+R2 媒体，整批结束再统一重建一次聚合缓存。
 # 设为 0 可退回"每条发布都重建"的旧行为。
 DEFER_AGGREGATE_REBUILD = _DEV_VARS.get("MD_EDITOR_DEFER_REBUILD", "1") != "0"
+
+# 调线上 admin API 的超时（秒）。
+# 历史 bug：http_get_json 里裸用了未定义的 timeout → NameError 被兜成 HTTP 0，
+# 清理时每个草稿都报 "remote check failed: HTTP 0"（等于什么都没删）。
+HTTP_TIMEOUT_SECONDS = int(_DEV_VARS.get("MD_EDITOR_HTTP_TIMEOUT", "30"))
+# 清理时并发校验线上存在性的线程数（每个候选一个 list-prompt 请求）。
+# 串行时 500 个草稿要等 2~3 分钟，并发 6 后十几秒完成。
+CLEANUP_CHECK_WORKERS = max(1, int(_DEV_VARS.get("MD_EDITOR_CLEANUP_WORKERS", "6")))
 
 
 
@@ -860,7 +869,7 @@ def http_multipart_post(url: str, fields: Dict[str, str], files: Dict[str, Tuple
         return 0, f"Unknown error: {e}"
 
 
-def http_get_json(url: str, secret: str) -> Tuple[int, Any]:
+def _http_get_json_once(url: str, secret: str, timeout: int) -> Tuple[int, Any]:
     req = urllib.request.Request(
         url,
         headers={
@@ -870,16 +879,61 @@ def http_get_json(url: str, secret: str) -> Tuple[int, Any]:
     )
     try:
         with urllib.request.urlopen(req, timeout=timeout) as resp:
-            return resp.status, json.loads(resp.read().decode("utf-8"))
+            raw = resp.read().decode("utf-8", errors="replace")
+            try:
+                return resp.status, json.loads(raw)
+            except json.JSONDecodeError:
+                # CF 5xx 时可能回一整页 HTML，不能当成「成功但没内容」
+                return resp.status, {"error": f"非 JSON 响应: {raw[:200]}"}
     except urllib.error.HTTPError as e:
         try:
-            return e.code, json.loads(e.read().decode("utf-8"))
+            return e.code, json.loads(e.read().decode("utf-8", errors="replace"))
         except Exception:
             return e.code, {"error": e.reason}
     except urllib.error.URLError as e:
         return 0, {"error": f"Network error: {e.reason}"}
     except Exception as e:
         return 0, {"error": f"Unknown error: {e}"}
+
+
+def http_get_json(
+    url: str,
+    secret: str,
+    timeout: int = HTTP_TIMEOUT_SECONDS,
+    retries: int = 1,
+) -> Tuple[int, Any]:
+    """GET JSON。网络类失败（code 0）会自动重试 retries 次，避免一次抖动就整条跳过。"""
+    result: Tuple[int, Any] = (0, {"error": "not attempted"})
+    for attempt in range(retries + 1):
+        result = _http_get_json_once(url, secret, timeout)
+        if result[0] != 0:
+            return result
+        if attempt < retries:
+            time.sleep(0.4 * (attempt + 1))
+    return result
+
+
+def _classify_remote_check(code: int, resp: Any) -> Tuple[str, str]:
+    """把 list-prompt 的返回归类成 (kind, 人类可读原因)；kind == "ok" 表示线上确认存在。
+
+    历史上这里只报 "remote check failed: HTTP 0"，看不出到底是网络、鉴权还是 slug 不存在，
+    排查全靠猜。现在带上具体原因。
+    """
+    detail = ""
+    if isinstance(resp, dict):
+        detail = str(resp.get("error") or "").strip()
+        # 去掉 "Network error:" / "Unknown error:" 这类内部前缀，只留真正的原因
+        detail = re.sub(r"^(Network error|Unknown error):\s*", "", detail)
+    if code == 0:
+        return "network", f"网络错误：{detail or '无法连接线上（检查网络 / 代理 / 防火墙）'}"
+    if code == 200 and isinstance(resp, dict) and resp.get("ok"):
+        return "ok", ""
+    if code == 404:
+        return "not_found", "线上查不到该 slug（可能已从线上删除，草稿保留）"
+    if code in (401, 403):
+        return "auth", f"鉴权失败（HTTP {code}）：检查 NEW_SITE_ADMIN_SECRET 是否与线上一致"
+    suffix = f" — {detail}" if detail else ""
+    return "http", f"线上校验失败：HTTP {code}{suffix}"
 
 
 def http_post_json(url: str, payload: Any, secret: str, timeout: int = 30) -> Tuple[int, Any]:
@@ -1301,11 +1355,13 @@ class EditorHandler(SimpleHTTPRequestHandler):
     # -------------------- 清理已发布草稿（md/json 通用） --------------------
     def handle_cleanup(self):
         """
-        清理 published: true && published_error: null 的草稿
-        二次校验：调新站 list-prompt 确认线上真的存在
+        清理 published: true && published_error: null 的草稿。
+        二次校验：调新站 list-prompt 确认线上真的存在，只有「线上确认存在」的才删。
+
+        skipped 带 kind，前端据此分组显示：not_found / auth / network / missing_slug / no_secret / http
         """
         if not DRAFT_CONTENT_DIR.exists():
-            self.send_json({"ok": True, "deleted": [], "skipped": [], "total": 0})
+            self.send_json({"ok": True, "deleted": [], "skipped": [], "errors": [], "total": 0})
             return
 
         candidates: List[Path] = []
@@ -1316,32 +1372,37 @@ class EditorHandler(SimpleHTTPRequestHandler):
             if parse_publish_status_from_data(draft["data"]) == "published":
                 candidates.append(mf)
 
-        deleted: List[Dict[str, str]] = []
-        skipped: List[Dict[str, str]] = []
-        errors: List[Dict[str, str]] = []
+        total = len(candidates)
+        if total == 0:
+            self.send_json({"ok": True, "deleted": [], "skipped": [], "errors": [], "total": 0})
+            return
 
-        for mf in candidates:
+        def rel(mf: Path) -> str:
+            try:
+                return str(mf.relative_to(PROJECT_ROOT))
+            except ValueError:
+                return str(mf)
+
+        def check_one(mf: Path) -> Dict[str, Any]:
+            """校验一个候选；线上确认存在才删草稿 + 素材目录"""
+            path_str = rel(mf)
             try:
                 draft = read_draft(mf)
                 if not draft:
-                    continue
-                fm = draft["data"]
-                remote_slug = get_published_slug(fm)
+                    return {"status": "error", "path": path_str, "error": "读取草稿失败（文件可能已不在）"}
+                remote_slug = get_published_slug(draft["data"])
                 if not remote_slug:
-                    skipped.append({"path": str(mf.relative_to(PROJECT_ROOT)), "reason": "no published_slug"})
-                    continue
-                # 二次校验：调 list-prompt 确认线上有
+                    return {"status": "skipped", "path": path_str, "kind": "missing_slug",
+                            "reason": "缺 published_slug，无法确认线上状态"}
                 if not NEW_SITE_ADMIN_SECRET:
-                    skipped.append({"path": str(mf.relative_to(PROJECT_ROOT)), "reason": "no admin secret"})
-                    continue
+                    return {"status": "skipped", "path": path_str, "kind": "no_secret",
+                            "reason": "未配置 NEW_SITE_ADMIN_SECRET（检查 .dev.vars）"}
                 url = f"{NEW_SITE_LIST_PROMPT_URL}?slug={urllib.parse.quote(remote_slug)}"
                 code, resp = http_get_json(url, NEW_SITE_ADMIN_SECRET)
-                if code != 200 or not (isinstance(resp, dict) and resp.get("ok")):
-                    skipped.append({
-                        "path": str(mf.relative_to(PROJECT_ROOT)),
-                        "reason": f"remote check failed: HTTP {code}",
-                    })
-                    continue
+                kind, reason = _classify_remote_check(code, resp)
+                if kind != "ok":
+                    return {"status": "skipped", "path": path_str, "kind": kind,
+                            "reason": reason, "remote_slug": remote_slug}
                 # 校验通过：删
                 info = get_prompt_path_info(mf)
                 mf.unlink()
@@ -1351,20 +1412,30 @@ class EditorHandler(SimpleHTTPRequestHandler):
                     if ad.exists():
                         shutil.rmtree(ad)
                         deleted_assets = True
-                deleted.append({
-                    "path": str(mf.relative_to(PROJECT_ROOT)),
-                    "remote_slug": remote_slug,
-                    "deleted_assets": deleted_assets,
-                })
+                return {"status": "deleted", "path": path_str, "remote_slug": remote_slug,
+                        "deleted_assets": deleted_assets}
             except Exception as e:
-                errors.append({"path": str(mf.relative_to(PROJECT_ROOT)), "error": str(e)})
+                return {"status": "error", "path": path_str, "error": str(e)}
+
+        print(f"🧹 清理开始：{total} 个已发布草稿（并发 {CLEANUP_CHECK_WORKERS} 校验线上）")
+        started = time.time()
+        with ThreadPoolExecutor(max_workers=CLEANUP_CHECK_WORKERS) as pool:
+            results = list(pool.map(check_one, candidates))
+
+        deleted = [r for r in results if r["status"] == "deleted"]
+        skipped = [r for r in results if r["status"] == "skipped"]
+        errors = [r for r in results if r["status"] == "error"]
+        print(
+            f"🧹 清理完成：删除 {len(deleted)} / 跳过 {len(skipped)} / 错误 {len(errors)}，"
+            f"耗时 {time.time() - started:.1f}s"
+        )
 
         self.send_json({
             "ok": True,
             "deleted": deleted,
             "skipped": skipped,
             "errors": errors,
-            "total": len(candidates),
+            "total": total,
         })
 
     # -------------------- 从线上加载（写 json 草稿） --------------------

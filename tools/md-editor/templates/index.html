@@ -162,18 +162,43 @@
         .desc-textarea { width: 100%; flex: 1; min-height: 200px; padding: 8px; border: 1px solid var(--border-color); border-radius: 4px; font-family: 'Monaco', 'Menlo', monospace; font-size: 12px; line-height: 1.5; resize: none; background: var(--bg-primary); color: var(--text-primary); box-sizing: border-box; overflow-y: auto; }
 
         /* ===== 模态框 ===== */
-        .modal-mask { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.5); z-index: 999; align-items: center; justify-content: center; }
+        /* 关键：弹窗高度永远不超过视口，标题和底部按钮固定，只有 .modal-body 自己滚动。
+           旧版没有 max-height —— 清理几百个草稿时列表把弹窗顶出屏幕，标题和「关闭」都被裁掉。 */
+        .modal-mask { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.5); z-index: 999; align-items: center; justify-content: center; padding: 16px; }
         .modal-mask.show { display: flex; }
-        .modal { background: var(--bg-primary); border-radius: 6px; padding: 20px; min-width: 400px; max-width: 90vw; }
-        .modal-title { font-size: 14px; font-weight: 600; margin-bottom: 12px; }
-        .modal-body { font-size: 13px; line-height: 1.6; margin-bottom: 16px; }
+        .modal { background: var(--bg-primary); border-radius: 6px; padding: 20px; min-width: 400px; max-width: 90vw; max-height: 86vh; display: flex; flex-direction: column; }
+        .modal-title { font-size: 14px; font-weight: 600; margin-bottom: 12px; flex-shrink: 0; display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; }
+        .modal-subtitle { font-size: 11px; font-weight: 400; color: var(--text-muted); }
+        .modal-body { font-size: 13px; line-height: 1.6; margin-bottom: 16px; overflow-y: auto; min-height: 0; overscroll-behavior: contain; }
         .modal-body ul { margin-left: 20px; }
         .modal-body .ok { color: var(--success-color); }
         .modal-body .fail { color: var(--error-color); }
         .modal-body .skip { color: var(--text-muted); }
         .modal-body .warn { color: var(--warning-color); }
-        .modal-actions { display: flex; gap: 8px; justify-content: flex-end; }
+        .modal-actions { display: flex; gap: 8px; justify-content: flex-end; flex-shrink: 0; }
         .modal-input { width: 100%; padding: 6px 8px; border: 1px solid var(--border-color); border-radius: 4px; font-size: 13px; box-sizing: border-box; }
+
+        /* ===== 清理结果（列表可滚动） ===== */
+        .modal-cleanup { width: 780px; }
+        .cleanup-summary { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; }
+        .cleanup-chip { padding: 2px 10px; border-radius: 10px; border: 1px solid var(--border-color); background: var(--bg-secondary); font-size: 11px; color: var(--text-secondary); }
+        .cleanup-chip.ok { color: var(--success-color); border-color: var(--success-color); }
+        .cleanup-chip.fail { color: var(--error-color); border-color: var(--error-color); }
+        .cleanup-section { border: 1px solid var(--border-color); border-radius: 4px; margin-bottom: 8px; overflow: hidden; }
+        .cleanup-section > summary { padding: 6px 10px; cursor: pointer; background: var(--bg-secondary); font-size: 12px; font-weight: 600; user-select: none; }
+        .cleanup-section > summary:hover { background: var(--bg-tertiary); }
+        .cleanup-hint { font-weight: 400; color: var(--text-muted); font-size: 11px; }
+        .cleanup-list { max-height: 32vh; overflow-y: auto; overscroll-behavior: contain; list-style: none; margin: 0; padding: 6px 10px; font-family: 'Monaco', 'Menlo', monospace; font-size: 11px; line-height: 1.7; }
+        .cleanup-list li { word-break: break-all; }
+        .cleanup-list li + li { border-top: 1px dashed var(--border-color); }
+        .cleanup-list .ok { color: var(--success-color); }
+        .cleanup-list .fail { color: var(--error-color); }
+        .cleanup-list .skip { color: var(--text-secondary); }
+        .cleanup-reason { color: var(--text-muted); font-family: -apple-system, sans-serif; }
+        .cleanup-more { padding: 4px 10px 6px; color: var(--text-muted); font-size: 11px; }
+        .cleanup-progress { display: flex; align-items: flex-start; gap: 10px; }
+        .cleanup-progress .cleanup-spinner { flex-shrink: 0; margin-top: 3px; width: 14px; height: 14px; border: 2px solid var(--border-color); border-top-color: var(--accent-color); border-radius: 50%; animation: cleanup-spin 0.8s linear infinite; }
+        @keyframes cleanup-spin { to { transform: rotate(360deg); } }
     </style>
 </head>
 <body>
@@ -347,11 +372,12 @@
 
     <!-- Modal: 清理结果 -->
     <div class="modal-mask" id="cleanupModal">
-        <div class="modal">
-            <div class="modal-title">🧹 清理结果</div>
+        <div class="modal modal-cleanup">
+            <div class="modal-title">🧹 清理已发布草稿 <span class="modal-subtitle" id="cleanupSubtitle"></span></div>
             <div class="modal-body" id="cleanupResult"></div>
             <div class="modal-actions">
-                <button class="btn btn-primary" onclick="document.getElementById('cleanupModal').classList.remove('show'); loadFileList();">关闭</button>
+                <button class="btn" id="cleanupCopyBtn" onclick="copyCleanupReport()" hidden>📋 复制结果</button>
+                <button class="btn btn-primary" onclick="hideCleanup()">关闭</button>
             </div>
         </div>
     </div>
@@ -501,7 +527,7 @@
         }
 
         function escapeHtml(s) {
-            return String(s).replace(/[&<>"']/g, c => ({ '&': '&', '<': '<', '>': '>', '"': '"', "'": '&#39;' }[c]));
+            return String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
         }
 
         // ============ 打开文件（md/json 通用） ============
@@ -1133,35 +1159,167 @@
         }
 
         // ============ 清理 ============
+        // 清理大量已发布草稿时结果可能是几百上千条，所以：
+        //   1) 弹窗有 max-height、结果区自己滚动（.modal / .cleanup-list）；
+        //   2) 按「已清理 / 各类跳过 / 错误」分组，每组可折叠；
+        //   3) 每组最多渲染 CLEANUP_ITEM_LIMIT 条，其余用「📋 复制结果」拿全文。
+        const CLEANUP_ITEM_LIMIT = 300;
+        const CLEANUP_SKIP_LABELS = {
+            not_found: '↪ 线上已不存在',
+            missing_slug: '↪ 缺 published_slug',
+            network: '⚠ 网络错误（未清理，可重试）',
+            auth: '⚠ 鉴权失败（检查 ADMIN_SECRET）',
+            no_secret: '⚠ 未配置 ADMIN_SECRET',
+            http: '⚠ 线上校验失败',
+        };
+        let cleanupReport = null;
+        let cleanupRunning = false;
+
+        function hideCleanup() {
+            document.getElementById('cleanupModal').classList.remove('show');
+        }
+
+        function cleanupListHtml(items, cls, lineFn) {
+            const shown = items.slice(0, CLEANUP_ITEM_LIMIT);
+            const lis = shown.map(it => `<li class="${cls}">${lineFn(it)}</li>`).join('');
+            const more = items.length > shown.length
+                ? `<div class="cleanup-more">… 另有 ${items.length - shown.length} 条未展示（点「📋 复制结果」可拿全部）</div>`
+                : '';
+            return `<ul class="cleanup-list">${lis}</ul>${more}`;
+        }
+
+        function renderCleanupReport(data) {
+            cleanupReport = data;
+            const deleted = data.deleted || [];
+            const skipped = data.skipped || [];
+            const errors = data.errors || [];
+            const total = typeof data.total === 'number' ? data.total : deleted.length + skipped.length + errors.length;
+
+            document.getElementById('cleanupSubtitle').textContent =
+                `候选 ${total} · 已清理 ${deleted.length} · 跳过 ${skipped.length} · 错误 ${errors.length}`;
+
+            let html = '<div class="cleanup-summary">';
+            html += `<span class="cleanup-chip">候选 ${total}</span>`;
+            html += `<span class="cleanup-chip ok">✓ 已清理 ${deleted.length}</span>`;
+            if (skipped.length) html += `<span class="cleanup-chip">↪ 跳过 ${skipped.length}</span>`;
+            if (errors.length) html += `<span class="cleanup-chip fail">✗ 错误 ${errors.length}</span>`;
+            html += '</div>';
+
+            if (deleted.length) {
+                html += `<details class="cleanup-section" open><summary>✓ 已清理 ${deleted.length} 个 <span class="cleanup-hint">（列表可滚动）</span></summary>`;
+                html += cleanupListHtml(deleted, 'ok', d =>
+                    escapeHtml(d.path) + (d.deleted_assets ? ' <span class="cleanup-reason">(+ 素材目录)</span>' : ''));
+                html += '</details>';
+            } else {
+                html += '<p class="warn">没有删除任何草稿，原因见下面各组。</p>';
+            }
+
+            // 跳过项按 kind 分组：线上已不存在 / 网络错误 / 鉴权失败…
+            const groups = new Map();
+            skipped.forEach(s => {
+                const kind = s.kind || 'http';
+                if (!groups.has(kind)) groups.set(kind, []);
+                groups.get(kind).push(s);
+            });
+            groups.forEach((items, kind) => {
+                const label = CLEANUP_SKIP_LABELS[kind] || `↪ ${escapeHtml(kind)}`;
+                html += `<details class="cleanup-section"${kind === 'not_found' ? '' : ' open'}><summary>${label} · ${items.length} 个 <span class="cleanup-hint">（未清理，草稿保留）</span></summary>`;
+                html += cleanupListHtml(items, 'skip', s =>
+                    `${escapeHtml(s.path)}<br><span class="cleanup-reason">${escapeHtml(s.reason || '')}</span>`);
+                html += '</details>';
+            });
+
+            if (errors.length) {
+                html += `<details class="cleanup-section" open><summary>✗ 错误 ${errors.length} 个</summary>`;
+                html += cleanupListHtml(errors, 'fail', e =>
+                    `${escapeHtml(e.path)}<br><span class="cleanup-reason">${escapeHtml(e.error || '')}</span>`);
+                html += '</details>';
+            }
+
+            const resultEl = document.getElementById('cleanupResult');
+            resultEl.innerHTML = html;
+            resultEl.scrollTop = 0;
+            document.getElementById('cleanupCopyBtn').hidden = false;
+        }
+
+        function copyCleanupReport() {
+            if (!cleanupReport) return;
+            const d = cleanupReport;
+            const deleted = d.deleted || [];
+            const skipped = d.skipped || [];
+            const errors = d.errors || [];
+            const lines = [
+                `清理结果：候选 ${d.total ?? (deleted.length + skipped.length + errors.length)}，`
+                + `已清理 ${deleted.length}，跳过 ${skipped.length}，错误 ${errors.length}`,
+            ];
+            deleted.forEach(x => lines.push(`[已清理] ${x.path}${x.deleted_assets ? ' (+素材)' : ''}`));
+            skipped.forEach(x => lines.push(`[跳过:${x.kind || 'other'}] ${x.path} — ${x.reason || ''}`));
+            errors.forEach(x => lines.push(`[错误] ${x.path} — ${x.error || ''}`));
+            const text = lines.join('\n');
+            const fallback = () => {
+                const ta = document.createElement('textarea');
+                ta.value = text;
+                ta.style.position = 'fixed';
+                ta.style.opacity = '0';
+                document.body.appendChild(ta);
+                ta.select();
+                let ok = false;
+                try { ok = document.execCommand('copy'); } catch (err) { ok = false; }
+                ta.remove();
+                showToast(ok ? '已复制到剪贴板' : '复制失败，请手动选择文本', !ok, !ok);
+            };
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(text).then(
+                    () => showToast(`已复制 ${lines.length - 1} 条记录`),
+                    fallback,
+                );
+            } else {
+                fallback();
+            }
+        }
+
         async function cleanupPublished() {
+            if (cleanupRunning) { showToast('清理正在进行中，请稍候…', false, true); return; }
             const cnt = fileCache.published.length;
             if (!cnt) { showToast('没有可清理的已发布草稿'); return; }
-            if (!confirm(`将清理 ${cnt} 个已发布草稿（会先校验 D1，确认存在才会删）。继续？`)) return;
+            if (!confirm(`将清理 ${cnt} 个已发布草稿（逐个向线上校验 D1，确认存在才删）。继续？`)) return;
+
+            cleanupRunning = true;
+            cleanupReport = null;
+            const modal = document.getElementById('cleanupModal');
+            const resultEl = document.getElementById('cleanupResult');
+            const copyBtn = document.getElementById('cleanupCopyBtn');
+            const startedAt = Date.now();
+            copyBtn.hidden = true;
+            document.getElementById('cleanupSubtitle').textContent = `${cnt} 个候选`;
+            resultEl.innerHTML = `<div class="cleanup-progress">
+                <span class="cleanup-spinner"></span>
+                <div>正在校验并清理 <b>${cnt}</b> 个已发布草稿…<br>
+                <span class="skip">已用时 <span id="cleanupElapsed">0</span>s。每个草稿都要向线上确认 D1，
+                数量多时需要几十秒到几分钟，期间请勿关闭 md-editor 进程。</span></div>
+            </div>`;
+            modal.classList.add('show');
+            const timer = setInterval(() => {
+                const el = document.getElementById('cleanupElapsed');
+                if (el) el.textContent = Math.round((Date.now() - startedAt) / 1000);
+            }, 1000);
+
             try {
                 const res = await fetch(`${API}/cleanup`, { method: 'POST' });
-                const data = await res.json();
-                const resultEl = document.getElementById('cleanupResult');
-                let html = `<p>共 ${data.total} 个候选：</p>`;
-                html += `<p class="ok">✓ 已清理 ${data.deleted.length} 个</p>`;
-                if (data.deleted.length) {
-                    html += '<ul>';
-                    data.deleted.forEach(d => html += `<li class="ok">${d.path}${d.deleted_assets ? ' (+素材)' : ''}</li>`);
-                    html += '</ul>';
-                }
-                if (data.skipped.length) {
-                    html += `<p class="skip">↪ 跳过 ${data.skipped.length} 个（线上不存在或缺凭证）</p><ul>`;
-                    data.skipped.forEach(s => html += `<li class="skip">${s.path}: ${s.reason}</li>`);
-                    html += '</ul>';
-                }
-                if (data.errors.length) {
-                    html += `<p class="fail">✗ 错误 ${data.errors.length} 个</p><ul>`;
-                    data.errors.forEach(e => html += `<li class="fail">${e.path}: ${e.error}</li>`);
-                    html += '</ul>';
-                }
-                resultEl.innerHTML = html;
-                document.getElementById('cleanupModal').classList.add('show');
+                const raw = await res.text();
+                let data = null;
+                try { data = JSON.parse(raw); } catch (err) { data = null; }
+                if (!res.ok) throw new Error((data && data.error) || `HTTP ${res.status}`);
+                if (!data || data.ok === false) throw new Error((data && data.error) || '服务端返回异常');
+                renderCleanupReport(data);
+                showToast(`清理完成：删除 ${(data.deleted || []).length} 个`);
             } catch (e) {
+                resultEl.innerHTML = `<p class="fail">清理失败：${escapeHtml(e.message)}</p>`;
                 showToast('清理失败: ' + e.message, true);
+            } finally {
+                clearInterval(timer);
+                cleanupRunning = false;
+                loadFileList();
             }
         }
 
