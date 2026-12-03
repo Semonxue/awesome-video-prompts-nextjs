@@ -10,6 +10,19 @@
 - 永远不要手动 `wrangler deploy` 一个手工拷贝的 `.open-next/` 目录
 - AGENTS.md / 任何新文档的改动，也走 git 流程
 
+## 发布铁律（2026-12-03 用户明确要求 · 优先级最高）
+
+**所有发布动作由用户本人执行。agent 不得调用任何发布接口。**
+
+- ❌ `POST /api/admin/publish`（含通过 md-editor `POST /api/publish` 入队发布）
+- ❌ `POST /api/admin/delete` / `unpublish` / `rebuild-aggregates`（除非用户当轮明确授权）
+- ❌ 改草稿 `post_date` 去凑线上排序 —— 那是"上线"动作的副作用，不是本地整理
+- ✅ agent 的活儿只到**本地待编辑**为止：改 title / tags / models / description、补提示词、删草稿、跳过名单
+- ✅ 要让一批草稿在 md-editor 的「待编辑」里置顶 → 写 `review_tier: "A"`（排序键见 `tools/md-editor/server.py` 的 `handle_list_files`：`review_tier` → `recovered` → mtime 倒序），**不要**上线
+- ⚠️ 本地草稿的发布状态归零（`published=false` / `published_slug=null` / `publish_queued_at=null`）→ 回到「待编辑」tab 等用户审阅；不要替用户点发布
+
+**踩坑实录（2026-12-03）**：agent 把"置顶显示"理解成"上线并排在站点最前"，自行改了 `prompt_date`、调发布接口、还推 commit 触发部署清边缘缓存 —— 用户明确纠正：**发布是我来，你只管待编辑置顶**。
+
 ## Build 流水线（关键踩坑点）
 
 这个项目有**两个** build step，缺一不可：
