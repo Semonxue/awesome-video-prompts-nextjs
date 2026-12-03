@@ -902,6 +902,11 @@ def detect_model(text: str) -> str | None:
         ("happyhorse", "happyhorse"),
         ("ling 2.6", "ling26flash"),
         ("gen 4.5", "gen45"),
+        # Sand.ai MAGI-2（2026-11-24 发布）。只认带版本号的写法：
+        # 裸 "magi" 会撞 magic/magical，且 MAGI-1 是另一代模型
+        ("magi-2", "magi2"),
+        ("magi 2", "magi2"),
+        ("magi2", "magi2"),
     ]
     for kw, m in model_keywords:
         if kw in text_lc:
