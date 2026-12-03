@@ -89,9 +89,9 @@ python3 tools/prompts.py verify --audit --audit-limit 60   # 只看最近 60 条
 
 ## 1.5 发布权限（必读）
 
-**发布由用户本人执行，agent 不得调用任何发布接口** —— 完整规则见 `AGENTS.md` §发布铁律。
+**只有用户本人可以点发布。agent 不许发布。** —— 完整规则见 `AGENTS.md` §发布铁律。
 agent 的工作止于本地草稿（含「待编辑」置顶：写 `review_tier: "A"`）；md-editor 里的
-「📤 发布」按钮不要代点，也不要调 `/api/admin/publish`。
+「📤 发布」「🚀 立即发布」按钮不要代点，也不要调 `/api/admin/publish`（连入队都不行）。
 
 ---
 
