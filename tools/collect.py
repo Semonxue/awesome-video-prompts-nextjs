@@ -899,6 +899,11 @@ def detect_model(text: str) -> str | None:
         ("flux 3", "flux3"),
         ("muse video", "musevideo"),
         ("wery", "wery"),
+        # 阿里 HappyWan（2026-12-07 发布，Wan + HappyHorse 合并后的新一代模型）。
+        # 只认 "happywan"/"happy wan"：第三方曾把预热版叫 "Wan 4.0"，
+        # 但官方名是 HappyWan，且未来可能有独立的 Wan 4 → 不把 wan 4 映射过来
+        ("happywan", "happywan"),
+        ("happy wan", "happywan"),
         ("happyhorse", "happyhorse"),
         ("ling 2.6", "ling26flash"),
         ("gen 4.5", "gen45"),
