@@ -364,6 +364,12 @@ python3 tools/prompts.py review --ids <tid> --replies --show 5
 
 合回时在配置里写 `"recovered_prompt": "..."` + `"recovered_from": ["<reply_id>"]`。
 
+**③·补 清洗完必须删掉 recovered 标记行**（2026-12-15 用户明确要求）：
+`----- Prompt (recovered from author's thread reply <id>) -----` 只是抓取过程的**中间态**，
+最终 description 只保留提示词正文，标记行必须删掉（正文逐字不动，只删这一行）。
+⚠️ 代价：md-editor 的 `has_recovered_prompt()` 靠这个串识别「已还原」条目，
+删掉后列表里不再显示该徽标 —— 这是用户认可的取舍，发布链路不依赖它（`src/` 里没有任何地方读这个标记）。
+
 **④ 落地**：手工写的字段写进 **JSON 配置**（数据，不是脚本），再执行：
 
 ```bash
