@@ -877,6 +877,12 @@ def detect_model(text: str) -> str | None:
         # 生成模型是 H3，Hailuo 只是承载平台
         ("minimax h3", "minimaxh3"),
         ("fast h3", "minimaxh3"),
+        # Kling 4.5（2026-12-14 预览版上线，45s 直出）。必须排在 "kling 4" 之前，
+        # 否则 "kling 4.5" 会被 "kling 4" 吃掉、误标成 Kling 4.0 Flash
+        ("kling 4.5", "kling45"),
+        ("kling45", "kling45"),
+        ("可灵 4.5", "kling45"),
+        ("可灵4.5", "kling45"),
         ("kling 4.0", "kling4flash"),
         ("kling 4 flash", "kling4flash"),
         ("kling 4", "kling4flash"),
