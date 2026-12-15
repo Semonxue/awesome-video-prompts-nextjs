@@ -6,77 +6,118 @@
 #   - 没在表里的 slug 仍可读（兼容老 md），但保存时会被强制改成这里有的值
 #   - 增删后无需重启 md-editor，下次打开文件就生效（前端每次 loadMetadata 重拉）
 #
+# 分组排序（2026-12-15）：
+#   - 按厂商/模型系列分组（组名 A→Z），组内按版本号/模型名升序
+#   - 新增模型放进对应组；新厂商按字母序插入新组
+#   - 文件顺序即 md-editor 模型下拉框顺序（MODELS_DICT 保持文件插入序）
+#   - 解析器只认“顶层 slug:”和缩进的“name:”两行，组标题必须写成注释
+#
 # 同步来源：awesome-video-prompts/data/models.yaml（精简为 slug→{name}，对齐 D1 schema）
 
-klingo1:
-  name: Kling O1
-kling26:
-  name: Kling 2.6
-kling3:
-  name: Kling 3.0
-kling4flash:
-  name: Kling 4.0 Flash
-hailuo:
-  name: Hailuo
-veo3:
-  name: Veo 3
-sora:
-  name: Sora
-sora2:
-  name: Sora 2
-ltx23:
-  name: LTX 2.3
-ltxpro:
-  name: LTX Pro
-grok:
-  name: Grok
-ray314:
-  name: Ray 3.14 (Luma)
-lumalabs:
-  name: Luma Labs
-gen45:
-  name: Gen 4.5
-viduq3:
-  name: Vidu Q3
+# ---------- Alibaba（阿里：Wan / HappyHorse / HappyWan） ----------
+happyhorse:
+  name: HAPPYHORSE
+happywan:
+  name: HappyWan
+wan26:
+  name: Wan 2.6
+wan27:
+  name: Wan 2.7
+wan3:
+  name: Wan 3.0
+
+# ---------- Ant（蚂蚁百灵：Ling） ----------
+ling26flash:
+  name: Ling 2.6 Flash
+
+# ---------- Black Forest Labs（Flux） ----------
+flux3:
+  name: Flux 3
+
+# ---------- ByteDance（字节跳动：Seedance） ----------
 seedance1.5pro:
   name: Seedance 1.5 Pro
 seedance2:
   name: Seedance 2.0
 seedance25:
   name: Seedance 2.5
-hedra:
-  name: Hedra Omnia
-wan26:
-  name: Wan 2.6
-wan3:
-  name: Wan 3.0
-wan27:
-  name: Wan 2.7
-pixverse:
-  name: PixVerse
-wery:
-  name: Wery AI
-happyhorse:
-  name: HAPPYHORSE
-ling26flash:
-  name: Ling 2.6 Flash
-pika:
-  name: Pika
-runway:
-  name: Runway
+
+# ---------- Google（Gemini Omni / Veo） ----------
 geminiomniflash:
   name: Gemini Omni Flash
-minimaxh3:
-  name: MiniMax H3
-musevideo:
-  name: Muse Video
-flux3:
-  name: Flux 3
-magi2:
-  name: MAGI-2
-happywan:
-  name: HappyWan
+veo3:
+  name: Veo 3
+
+# ---------- Hedra ----------
+hedra:
+  name: Hedra Omnia
+
+# ---------- Kuaishou（快手：Kling / 可灵） ----------
+kling26:
+  name: Kling 2.6
+kling3:
+  name: Kling 3.0
+kling4flash:
+  name: Kling 4.0 Flash
 kling45:
   name: Kling 4.5
+klingo1:
+  name: Kling O1
 
+# ---------- Lightricks（LTX） ----------
+ltx23:
+  name: LTX 2.3
+ltxpro:
+  name: LTX Pro
 
+# ---------- Luma（Luma Labs / Ray） ----------
+lumalabs:
+  name: Luma Labs
+ray314:
+  name: Ray 3.14 (Luma)
+
+# ---------- MiniMax（Hailuo / MiniMax） ----------
+hailuo:
+  name: Hailuo
+minimaxh3:
+  name: MiniMax H3
+
+# ---------- Muse Video ----------
+musevideo:
+  name: Muse Video
+
+# ---------- OpenAI（Sora） ----------
+sora:
+  name: Sora
+sora2:
+  name: Sora 2
+
+# ---------- Pika ----------
+pika:
+  name: Pika
+
+# ---------- PixVerse ----------
+pixverse:
+  name: PixVerse
+
+# ---------- Runway（Gen / Runway） ----------
+gen45:
+  name: Gen 4.5
+runway:
+  name: Runway
+
+# ---------- Sand.ai（MAGI） ----------
+magi2:
+  name: MAGI-2
+
+# ---------- Shengshu（生数科技：Vidu） ----------
+viduq3:
+  name: Vidu Q3
+
+# ---------- Wery AI ----------
+wery:
+  name: Wery AI
+
+# ---------- xAI（Grok） ----------
+grok:
+  name: Grok
