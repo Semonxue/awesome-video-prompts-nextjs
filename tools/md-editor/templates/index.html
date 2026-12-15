@@ -417,9 +417,43 @@
             loadMetadata();
             initResize();
             initQueuePanel();
+            initKeyboardNav();
             // D: 每秒刷新倒计时（视觉上 1s 节流，不调接口）
             setInterval(updateCountdownDisplay, 1000);
         });
+
+        // 键盘上下切换 prompt（仅在没有任何输入框/可编辑区域 focus 时生效）
+        function isEditableFocus() {
+            const el = document.activeElement;
+            if (!el) return false;
+            const tag = el.tagName;
+            if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return true;
+            if (el.isContentEditable) return true;
+            return false;
+        }
+
+        function initKeyboardNav() {
+            document.addEventListener('keydown', (e) => {
+                if (e.key !== 'ArrowUp' && e.key !== 'ArrowDown') return;
+                if (e.ctrlKey || e.metaKey || e.altKey || e.shiftKey) return;
+                if (isEditableFocus()) return;
+                // 有弹窗打开时不切换
+                if (document.querySelector('.modal-mask.show')) return;
+                const files = fileCache[activeTab] || [];
+                if (!files.length) return;
+                e.preventDefault();
+                const idx = files.findIndex(f => f.path === currentFile);
+                let nextIdx;
+                if (idx === -1) {
+                    nextIdx = e.key === 'ArrowDown' ? 0 : files.length - 1;
+                } else {
+                    nextIdx = e.key === 'ArrowDown' ? idx + 1 : idx - 1;
+                    if (nextIdx < 0) nextIdx = files.length - 1;
+                    if (nextIdx >= files.length) nextIdx = 0;
+                }
+                openFile(files[nextIdx].path);
+            });
+        }
 
         function initResize() {
             const handle = document.getElementById('resizeHandle');
@@ -495,6 +529,8 @@
                     <div class="file-date">${f.date}${meta.length ? ' · ' + meta.join(' · ') : ''}</div>
                 </div>`;
             }).join('');
+            const activeEl = el.querySelector('.file-item.active');
+            if (activeEl) activeEl.scrollIntoView({ block: 'nearest' });
         }
 
         function switchTab(tab) {
@@ -537,24 +573,8 @@
             document.getElementById('emptyState').style.display = 'none';
             document.getElementById('formEditor').style.display = 'flex';
 
-            // 高亮
-            document.querySelectorAll('.file-item').forEach(el => el.classList.remove('active'));
-            // 重新渲染（保留 active）
-            const files = fileCache[activeTab] || [];
-            const el = document.getElementById('fileItems');
-            el.innerHTML = files.map(f => {
-                const active = currentFile === f.path;
-                const cls = `file-item ${active ? 'active' : ''} ${f.status}`;
-                const meta = [];
-                if (f.published_at) meta.push(`✓ ${f.published_at}`);
-                if (f.published_slug) meta.push(`slug=${f.published_slug}`);
-                if (f.published_error) meta.push(`❌ ${f.published_error.slice(0, 50)}`);
-                const queuePrefix = f.in_queue ? '<span class="queue-icon">⏳ </span>' : '';
-                return `<div class="${cls}" onclick="openFile('${f.path.replace(/'/g, "\\'")}')">
-                    <div class="file-name" title="${f.name}">${queuePrefix}${(f.title || f.name).replace(/</g, '\x3c')}</div>
-                    <div class="file-date">${f.date}${meta.length ? ' · ' + meta.join(' · ') : ''}</div>
-                </div>`;
-            }).join('');
+            // 高亮（复用 renderFileList，保留 tier/recovered/队列标记）
+            renderFileList();
 
             try {
                 const res = await fetch(`${API}/file?path=${encodeURIComponent(filePath)}`);
@@ -945,18 +965,31 @@
                     const inBatch = data.batch_size > 1 ? `（本次批次共 ${data.batch_size} 个）` : '';
                     showToast(`📋 "${currentFile}" 已入队${inBatch}`, false);
                 }
-                // 立刻刷队列面板 + 跳下一个
+                // 立刻刷队列面板 + 跳到下一个「未标记待发布」的 prompt
                 refreshQueue();
                 switchTab('unpublished');
                 const newUnpublished = fileCache.unpublished || [];
+                // 从当前位置往后循环查找，跳过已标记 in_queue（⏳ 待发布）的草稿
+                let nextFile = null;
                 if (newUnpublished.length > 0) {
-                    let nextIdx = currentIdx >= 0 ? currentIdx : 0;
-                    if (nextIdx >= newUnpublished.length) nextIdx = newUnpublished.length - 1;
-                    if (nextIdx < 0) nextIdx = 0;
-                    await openFile(newUnpublished[nextIdx].path);
+                    const start = currentIdx >= 0 ? currentIdx + 1 : 0;
+                    for (let step = 0; step < newUnpublished.length; step++) {
+                        const candidate = newUnpublished[(start + step) % newUnpublished.length];
+                        if (!candidate.in_queue && candidate.path !== currentFile) {
+                            nextFile = candidate;
+                            break;
+                        }
+                    }
+                }
+                if (nextFile) {
+                    await openFile(nextFile.path);
+                } else if (newUnpublished.some(f => !f.in_queue)) {
+                    // 只剩当前文件未入队（理论上不会发生，保守处理）
+                    clearEditor();
+                    showToast('🎉 没有下一个待编辑的 prompt 了');
                 } else {
                     clearEditor();
-                    showToast('🎉 当前 tab 已无文件');
+                    showToast('🎉 当前 tab 的 prompt 都已在发布队列中');
                 }
             } catch (e) {
                 console.error('publish 请求异常:', e);
