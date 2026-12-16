@@ -41,6 +41,8 @@ seedance2:
   name: Seedance 2.0
 seedance25:
   name: Seedance 2.5
+seedance26:
+  name: Seedance 2.6
 
 # ---------- Google（Gemini Omni / Veo） ----------
 geminiomniflash:

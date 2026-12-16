@@ -853,6 +853,15 @@ def detect_model(text: str) -> str | None:
     # 顺序敏感：更长/更具体的版本必须排在前面（"seedance 2.5" 要先于 "seedance 2"）
     model_keywords = [
         # seedance：版本要排在前面；作者手写错拼（seadance/seednace/seedenc）也要认
+        # 2.6 官方/媒体也常写无空格形式（Seedance2.6），两种都要认
+        ("seedance 2.6", "seedance26"),
+        ("seedance2.6", "seedance26"),
+        ("seadance 2.6", "seedance26"),
+        ("seadance2.6", "seedance26"),
+        ("seednace 2.6", "seedance26"),
+        ("seednace2.6", "seedance26"),
+        ("seedenc 2.6", "seedance26"),
+        ("seedenc2.6", "seedance26"),
         ("seedance 2.5", "seedance25"),
         ("seadance 2.5", "seedance25"),
         ("seednace 2.5", "seedance25"),
