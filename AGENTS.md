@@ -97,6 +97,25 @@ D1 实测该 tag 真值是 seedance2 2854 / seedance25 1074 / kling3 326，
   原来的 `facts` 字段已迁移到 `data/model-specs.json`，不要再往 model-content 加规格。
 - 新模型上线：先加 `data/models.yaml` + `tools/collect.py` 关键词，再加一条 model-specs 条目。
 
+## 索引资格闸门（2026-12-16 · 唯一真源 `src/lib/curated.ts`）
+
+**只有「够格」的页面才可被索引**，其余一律 `noindex, follow`（仍可爬、仍传内链权重）：
+
+| 页面 | 可索引条件 | 判据位置 |
+|---|---|---|
+| 详情页 `/en/prompts/[slug]` | 精选：`LENGTH(description) ≥ 7578` 且有 tag | `isCuratedPrompt()`（metadata） / `listCuratedPromptsForSitemap` 的 SQL |
+| tag 页 `/en/tags/[tag]` | `count ≥ 5`（`TAG_MIN_INDEXABLE_PROMPTS`） | `tag-page-metadata.ts` + `toTagSitemapRows` 过滤 |
+
+- **精选 sitemap 按 `LENGTH(description) DESC, slug ASC` 取**（今天恰好 300 条，threshold 7,578）。
+  ⚠️ **不要改回 `ORDER BY prompt_date DESC`** —— 按日期取会让精选每两周整套换一茬
+  （12 月 16 天新增 295 条 prompt），Google 每次读到的都是另一批 URL。
+- 背景：GSC 12-16 实测 Indexed 1 / Crawled-not-indexed 9,321 / Googlebot 90 天 HTML 抓取
+  只有 ~830 次（≈9 页/天）。可索引面 ~9,700 → ~600 页（300 精选 + 259 tag + 28 model + 4 静态）。
+  改阈值前先看 `docs/SEO-INDEXATION-BASELINE-2026-10-08.md` 的 12-16 节。
+- 回滚：精选退出 sitemap = `SUBMIT_CURATED_PROMPT_PAGES = false`；
+  详情页全部恢复可索引 = 改 `curated.ts` 的判据（或直接去掉 `noindex` 那行）。
+- sitemap 条数现在 = 591（680 → 591）；**改闸门后要回看 sitemap 总数别悄悄膨胀**。
+
 ## Next.js 版本支持窗口（2026-10-22 踩坑，时间炸弹）
 
 OpenNext 在 `build:cf` 时会检查 Next.js major 是否还在官方支持窗口内，**不在就直接 `exit(1)`**，

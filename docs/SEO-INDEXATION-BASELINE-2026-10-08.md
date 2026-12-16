@@ -690,3 +690,39 @@ Top queries 仍只有 2 个：`site:awesomevideoprompts.com`(1 click/28 impr)、
 5. 11-21 精选 300 的观察窗（2–4 周）已到：**没有看到收录变化**。
    且精选口径是 `orderBy(promptDate) limit 300` —— 12 月 16 天就有 295 条新 prompt，
    等于集合每两周整套轮换，是滚动窗口而不是固定集合。
+
+### 四、12-16 执行：索引面收敛 + 精选集合稳定化（commit `34bc795`）
+
+**判断**：GSC 12-16 的数据说得很清楚 —— Googlebot 90 天只抓了 3.18K 次请求，
+其中 HTML 约 830 次（≈9 页/天），却要摊在 ~9,700 个可索引 URL 上（9,055 详情页 +
+350 tag + 28 model + 分页页）。**每个 URL 几年轮不到一次重爬**，`Indexed 1` /
+`Crawled - not indexed 9,321` 就是这么来的。与其继续往被拒的 9 千条详情页上追内容，
+不如把可索引面收敛到质量最高的一小批页面，让抓取集中。
+
+**改了什么**（新增 `src/lib/curated.ts` 作「索引资格唯一真源」）：
+
+| 项 | 改前 | 改后 |
+|---|---|---|
+| 精选详情页闸门 | `description ≥ 600` 且按 `prompt_date DESC LIMIT 300`（**每两周整套换一茬**：12 月 16 天新增 295 条） | `LENGTH(description) ≥ 7578` 且有 tag，按长度 DESC + slug ASC 排序（今天恰好 **300 条**，集合稳定） |
+| 非精选详情页 | 全部可索引（9,055 条） | **`noindex, follow`**（只剩精选 300 条可索引） |
+| tag sitemap | 350 个（含 91 个 <5 条、59 个 <3 条的薄 tag） | **259 个**（`count ≥ 5`）；薄 tag 页 `noindex, follow` |
+| 大小写重复 tag | POV(1)/pov(281)、VFX(2)/vfx(256) 都在 sitemap | 自动被 `<5` 闸门清出并 noindex |
+| sitemap 总条数 | 680 | **591**（300 精选 + 259 tag + 28 model + 4 静态） |
+| 可索引面 | ~9,700 页 | **~600 页** |
+
+**闸门取值的来历**（D1 实测 2026-12-16）：全站最长 300 条的正文长度下限 = 7,578
+（`≥7578` 且带 tag 恰好 300 条；`≥7580` 是 299 条）。`CURATED_PROMPT_LIMIT = 500`
+只是容量上限。**称「稳定」是因为新 prompt 只有正文本身够长才进得来，不会因日期新就轮进来。**
+
+**回滚方式**：精选开关 `SUBMIT_CURATED_PROMPT_PAGES` 改 false 即退出 sitemap；
+详情页 noindex 由 `isCuratedPrompt` 控制（改 `curated.ts` 判据即刻恢复）。
+
+**12-16 同步查到的两个「没做」项（不在本次代码范围内）**：
+
+- **www 无 DNS 记录**（apex 正常；Crawl stats 90 天 67 次尝试 → DNS error 2%）。
+  Cloudflare API token 没有 DNS 权限（list 返回 Authentication error），需在 Dashboard 手动加
+  `www` CNAME → `awesomevideoprompts.com`（proxied）并 301 到 apex。
+- **301 占 Googlebot 抓取 17%**：CF analytics 实测 301 路径全是老 URL 形态
+  （`/zh-cn`、`/zh-cn/models/*`、`/prompts/2026-03/*` 等等，另外还有大量扫描器打 `/wp-login.php`）。
+  这些是 Hugo 时代遗留的 URL 收敛路径，会随 Google 忘掉旧 URL 自然衰减（redirect 桶 135 → 8）。
+
