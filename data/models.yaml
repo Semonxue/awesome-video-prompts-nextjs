@@ -101,6 +101,8 @@ pika:
 # ---------- PixVerse ----------
 pixverse:
   name: PixVerse
+pixverse7:
+  name: PixVerse V7
 
 # ---------- Runway（Gen / Runway） ----------
 gen45:

@@ -910,6 +910,11 @@ def detect_model(text: str) -> str | None:
         ("hedra", "hedra"),
         ("ltx 2.3", "ltx23"),
         ("ltx pro", "ltxpro"),
+        # PixVerse V7（2026-12-15 发布）。带版本号的先匹配，否则会被泛称 "pixverse" 吃掉；
+        # 不带版本号的 "PixVerse" 仍归泛称 pixverse（老稿不猜版本）
+        ("pixverse v7", "pixverse7"),
+        ("pixverse 7", "pixverse7"),
+        ("pixverse7", "pixverse7"),
         ("pixverse", "pixverse"),
         ("flux 3", "flux3"),
         ("muse video", "musevideo"),
