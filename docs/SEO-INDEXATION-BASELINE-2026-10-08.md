@@ -257,6 +257,7 @@ curl -sS --max-time 40 "https://awesomevideoprompts.com/en/tags" -o tagidx.html
 | 2026-10-11 | 84 | 37.4K | 4,265 | 220 | 13,053 | 19,530 | 未重测 | ❌ 未取到 | **索引类报告全部无变化**（报告数据日期早于改动） |
 | 2026-10-15 | **21** | 37.8K | **3,822** | 202 | 13,046 | 20,421 | 未重测 | ❌ 未取到 | **Indexed -63，但 404 -443；见下方解读** |
 | 2026-10-22 | **3** | 24.6K | **3,692** | 199 | 13,056 | **7,414** | 未重测 | ≈177M/天 | **en-only 收敛生效**：zh/ja 退出 Discovered 桶（−64%，reason 转 Passed）；Indexed 已是真实值 |
+| 2026-12-16 | **1** | **13.3K** | **2,992** | 254 | **9,321** | **646** | 未重测 | 未取 | **已知 URL 腰斩（24.6K→13.3K）；Discovered 桶清完（−6,768）但 Indexed 仍 1** |
 
 ### 2026-10-15 复测（部署后第 7 天）
 
@@ -627,3 +628,65 @@ Next.js 官方支持窗口 = **major 首次发布起 2 年**：Next 15 首发 20
    ```
    （`.dev.vars` 的 `NEW_SITE_ADMIN_SECRET` 与线上 CF secret 不一致）
 4. **Next 16 升级** —— 见上文方案 ②。
+
+---
+
+## 2026-12-16 复测（距上次 8 周）
+
+### 一、GSC 全量数据
+
+| 指标 | 10-08 | 10-15 | 10-22 | **12-16** | Δ(10-22→12-16) |
+|---|---|---|---|---|---|
+| **Indexed** | 84 | 21 | 3 | **1** | −2 |
+| Not indexed 合计 | 37,374 | 37.8K | 24.6K | **13,314** | **−11.3K** |
+| Crawled - not indexed | 13,053 | 13,046 | 13,056 | **9,321** | −3,735 |
+| Not found (404) | 4,265 | 3,822 | 3,692 | **2,992** | −700 |
+| Excluded by noindex | 220 | 202 | 199 | **254** | +55 |
+| Soft 404 | 161 | 173 | 171 | **81** | −90 |
+| Page with redirect | 135 | 106 | 87 | **8** | −79 |
+| Server error (5xx) | 8 | 8 | 8 | **8** | 0 |
+| Blocked by robots.txt | 2 | 2 | 2 | **2** | 0 |
+| Alternate page w/ canonical | 0 | 0 | 0 | **2** | +2 |
+| **Discovered - not indexed** | 19,530 | 20,421 | 7,414 | **646** | **−6,768（−91%）** |
+
+**Sitemap**：680 条（prompts-en 300 + tags 350 + models 28 + static 4），last read **12/13**，Success。
+GSC 记的 Discovered pages 也是 680。
+
+**Performance（3 个月 9/15–12/14）**：22 clicks / 120 impressions / CTR 18.3% / position 2.6
+（10-22 时 6 clicks / 178 impr / 3.4% / 6.8，窗口不同，但点击涨了）。
+Top queries 仍只有 2 个：`site:awesomevideoprompts.com`(1 click/28 impr)、「视频提示词网站」(0/1)。
+
+**Links**：**20 条外链**（10-22 是 27），4 个站：x.com 16 / github.com 2 / algorithmy.net 1 / jyang.top 1。
+**全部仍指向首页 `/en`**。Internal links 2。
+
+**Crawl stats（90 天，更新 12/14）**：
+- 总抓取 **3.18K 次**（≈35 次/天）、53.9MB、平均响应 253ms
+- host：apex 2,294 · static. 819 · **www 67**
+- 响应：**200 75% · 301 17%** · 304 3% · **DNS error 2%** · 302 2% · 404 2%
+- 目的：Refresh 80% · Discovery 20%
+- 类型：HTML 26% · JS 23% · Image 23% · Other 21% · CSS 2%
+- bot：Smartphone 38% · Image 27% · Page resource load 26% · Desktop 9%
+
+**Manual actions**：none。**Core Web Vitals**：No data。**Videos**：0 indexed。
+
+### 二、10-22 之后的站点变化
+
+- 11-21（`71081a4`）：5 个热门模型页深度内容化（seedance25 / seedance2 / pixverse /
+  minimaxh3 / kling4flash）+ 精选 300 条详情页 sitemap + sitemap 假 lastmod 修复 +
+  404 页 + README 改 awesome-list
+- 新增 4 个模型（Seedance 2.6 / Kling 4.5 / HappyWan / MAGI-2）→ 36 个
+- published prompts：7,408 → **9,055**（+1,647）
+
+### 三、解读
+
+1. **Google 的「已知 URL」腰斩（24.6K → 13.3K）**：主要是 Discovered 桶清完（−6,768）
+   + redirect/404 桶收缩。这是 10-15 关掉全量 sitemap 之后 Google 逐步「忘掉」那些 URL 的结果。
+   方向是对的（降噪），但 **Indexed 也降到 1**。
+2. **抓取极其稀疏**：90 天 3.18K 次 ≈ 35 次/天，80% 是 Refresh，只有 20%（≈7 次/天）是 Discovery。
+   新提交的 300 条精选被爬到需要很久。
+3. **17% 的抓取花在 301 上** + **2% DNS error**（`www.awesomevideoprompts.com` 无 DNS 记录，
+   Google 90 天内仍尝试 67 次）。
+4. **外链仍在退（27→20）**，且 100% 指向首页 —— §6.1 的外链 outreach 一直没启动。
+5. 11-21 精选 300 的观察窗（2–4 周）已到：**没有看到收录变化**。
+   且精选口径是 `orderBy(promptDate) limit 300` —— 12 月 16 天就有 295 条新 prompt，
+   等于集合每两周整套轮换，是滚动窗口而不是固定集合。
