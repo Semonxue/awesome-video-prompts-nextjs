@@ -71,6 +71,7 @@
     "tagTitleCount": "{count} 条提示词",
     "relatedModels": "常与以下模型搭配",
     "aboutThisModel": "关于 {model} 视频提示词",
+    "capabilitiesTitle": "能力与规格",
     "faqTitle": "常见问题",
     "promptTipsTitle": "如何写好 {model} 提示词",
     "featuredTitle": "精选 {model} 提示词",

@@ -71,6 +71,7 @@
     "tagTitleCount": "{count} prompts",
     "relatedModels": "Often paired with",
     "aboutThisModel": "About {model} video prompts",
+    "capabilitiesTitle": "Capabilities & specs",
     "faqTitle": "Frequently asked questions",
     "promptTipsTitle": "How to write better {model} prompts",
     "featuredTitle": "Featured {model} prompts",

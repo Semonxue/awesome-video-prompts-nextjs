@@ -12,8 +12,9 @@
  *    "Using generative AI tools or other similar tools to generate many pages
  *    without adding value for users"。
  *    调研文档建议的「参数规格表（时长/分辨率/参考输入数）」若没有官方 API schema
- *    作为来源，就是编造 → 本站的 `data/models.yaml` 只有 `name` 字段，
- *    **没有任何规格数据源**。所以本文件不写规格，只写能从 D1 实际数据算出来的事实。
+ *    作为来源，就是编造 → 本站的 `data/models.yaml` 只有 `name` 字段。
+ *    模型规格另见 data/model-specs.json（逐条带来源的核实数据，2026-12-16 起）；
+ *    本文件仍不写规格，只写能从 D1 实际数据算出来的事实。
  *    宁可内容单薄，不可内容虚假 —— 虚假内容会让 Google 进一步降低质量判断。
  *
  * 2. **零新增 D1 查询**。

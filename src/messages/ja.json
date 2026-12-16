@@ -71,6 +71,7 @@
     "tagTitleCount": "{count} 件",
     "relatedModels": "併用されることが多いモデル",
     "aboutThisModel": "{model} 動画プロンプトについて",
+    "capabilitiesTitle": "機能と仕様",
     "faqTitle": "よくある質問",
     "promptTipsTitle": "{model} プロンプトを書くコツ",
     "featuredTitle": "注目の {model} プロンプト",

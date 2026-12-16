@@ -9,19 +9,14 @@
  * 铁律：
  * 1. **零运行时成本** —— 内容来自 data/model-content.json 的静态 import，
  *    构建时打进 bundle，不新增任何 D1 / R2 / 网络查询。
- * 2. **零虚构** —— facts 只写多来源核实过的事实（sources 列出出处），
- *    数字类库内统计仍由 content-pages.ts 从全量聚合派生，两层不混用。
+ * 2. **零虚构** —— 模型能力/规格已拆到 data/model-specs.json（model-specs.ts），
+ *    本文件只保留编辑性内容；数字类库内统计由 content-pages.ts 从全量聚合派生。
  * 3. **数据不是脚本** —— 内容维护只改 JSON；挑选新模型时按
  *    「近30天站内新增 + 全网热度/发布事件 + 站内库存」三个维度选。
  * 4. **纯函数、可单测**（model-editorial.test.ts 锁数据完整性）。
  */
 import contentData from '../../data/model-content.json';
 import type { FaqItem } from '@/lib/content-pages';
-
-export interface EditorialFact {
-  label: string;
-  value: string;
-}
 
 export interface EditorialTip {
   title: string;
@@ -46,7 +41,6 @@ export interface ModelEditorial {
   /** meta description 用（≤160 字符） */
   summary: string;
   overview: string[];
-  facts: EditorialFact[];
   tips: EditorialTip[];
   examples: EditorialExample[];
   faq: FaqItem[];

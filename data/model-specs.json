@@ -1,0 +1,1322 @@
+{
+  "seedance26": {
+    "reviewedAt": "2026-12-16",
+    "summary": "Seedance 2.6 is ByteDance's December 2026 update to Seedance 2.5, announced in Flagship and Flash tiers. It focuses on stronger prompt and camera-direction control, better multimodal reference, editing and video-extension tasks, and keeping characters and styles consistent across shots.",
+    "specs": [
+      {
+        "label": "Developer",
+        "value": "ByteDance (Seed team / Volcano Engine)"
+      },
+      {
+        "label": "Released",
+        "value": "December 16, 2026 at the Volcano Engine FORCE conference"
+      },
+      {
+        "label": "Model tiers",
+        "value": "Seedance 2.6 Flagship and Seedance 2.6 Flash"
+      },
+      {
+        "label": "Clip length",
+        "value": "Reported up to 45 seconds in a single pass (third-party API listings; ByteDance had not published a full spec sheet at launch)"
+      },
+      {
+        "label": "References",
+        "value": "Reported up to 70 multimodal reference assets (third-party listings; not stated in the launch announcement)"
+      },
+      {
+        "label": "Key upgrades",
+        "value": "Multimodal reference, editing and video extension; stronger instruction following and camera control; character and style consistency across shots"
+      },
+      {
+        "label": "Native audio",
+        "value": "Generated together with the video (reported in third-party listings; Seedance 2.5 also has native audio)"
+      },
+      {
+        "label": "Access",
+        "value": "Volcano Engine Ark API announced as coming soon at launch; earlier Seedance models run in Jimeng (Dreamina) and Doubao"
+      },
+      {
+        "label": "Roadmap",
+        "value": "Seedance 3.0 is planned for 2027 (launch coverage)"
+      }
+    ],
+    "sources": [
+      {
+        "label": "Seedance 2.6 launch coverage (Shanghai Securities News / cnstock)",
+        "url": "https://www.sohu.com/a/1115566269_120988576"
+      },
+      {
+        "label": "Seedance 2.6 launch report (National Business Daily / 每日经济新闻)",
+        "url": "https://www.sohu.com/a/1115527301_115362"
+      },
+      {
+        "label": "ByteDance video-model roadmap (21st Century Business Herald)",
+        "url": "https://m.21jingji.com/article/20261212/herald/1182a3b4b23f11e9c38a6c39d315f9ef.html"
+      },
+      {
+        "label": "Seedance 2.6 reported specs (Seedance TV, independent)",
+        "url": "https://www.seedance.tv/zh/seedance-2-6"
+      },
+      {
+        "label": "Seedance 2.6 launch report (IT之家)",
+        "url": "https://www.toutiao.com/article/7719769297718870554/"
+      }
+    ]
+  },
+  "seedance25": {
+    "reviewedAt": "2026-12-16",
+    "summary": "Seedance 2.5 is ByteDance's July 2026 video model with up to 30-second multi-shot clips, native audio, up to 50 multimodal references and timestamp-level editing.",
+    "specs": [
+      {
+        "label": "Developer",
+        "value": "ByteDance (Seed team)"
+      },
+      {
+        "label": "Released",
+        "value": "July 31, 2026; Seedance 2.5 Flash on November 12, 2026"
+      },
+      {
+        "label": "Clip length",
+        "value": "4–30 seconds in one pass, multi-shot with native audio"
+      },
+      {
+        "label": "Resolution",
+        "value": "480p / 720p / 1080p / 4K"
+      },
+      {
+        "label": "References",
+        "value": "Up to 50 multimodal assets — 30 images, 10 videos and 10 audio clips"
+      },
+      {
+        "label": "Editing",
+        "value": "Timestamp-level region editing: change a chosen segment's character, action, sound or plot while keeping continuity"
+      },
+      {
+        "label": "Prompting languages",
+        "value": "10+ languages"
+      },
+      {
+        "label": "Access",
+        "value": "Jimeng (Dreamina), Doubao and the Volcano Engine / BytePlus API"
+      }
+    ],
+    "sources": [
+      {
+        "label": "ByteDance Seed — official model page",
+        "url": "https://seed.bytedance.com/seedance"
+      },
+      {
+        "label": "Seedance 2.5 release specs and timeline (DataLearner)",
+        "url": "https://www.datalearner.com/ai-models/pretrained-models/seedance-2-5"
+      },
+      {
+        "label": "Seedance 2.5 Flash release notes (Maverick Frame)",
+        "url": "https://maverickframe.com/blog/seedance-latest-version/"
+      },
+      {
+        "label": "Seedance 2.5 / 2.6 spec comparison (Seedance TV, independent)",
+        "url": "https://www.seedance.tv/zh/seedance-2-6"
+      }
+    ]
+  },
+  "seedance2": {
+    "reviewedAt": "2026-12-16",
+    "summary": "Seedance 2.0 (February 2026) moved AI video to unified audio-video generation: one multimodal model takes text, images, audio and video, produces multi-shot clips up to 15 seconds, and outputs up to 4K with C2PA watermarking.",
+    "specs": [
+      {
+        "label": "Developer",
+        "value": "ByteDance (Seed team)"
+      },
+      {
+        "label": "Released",
+        "value": "February 12, 2026"
+      },
+      {
+        "label": "Clip length",
+        "value": "Up to 15 seconds, multi-shot, with native audio"
+      },
+      {
+        "label": "Inputs",
+        "value": "Text, image, audio and video in one unified multimodal model"
+      },
+      {
+        "label": "Output",
+        "value": "Up to 4K; C2PA watermarking and IP guardrails"
+      },
+      {
+        "label": "Access",
+        "value": "Doubao, Jimeng (Dreamina) and the Volcano Engine / BytePlus API"
+      }
+    ],
+    "sources": [
+      {
+        "label": "ByteDance Seed — official model page",
+        "url": "https://seed.bytedance.com/seedance"
+      },
+      {
+        "label": "Seedance 2.0 release and capability overview (Baidu Baike)",
+        "url": "https://wapbaike.baidu.com/item/Seedance%202.0/68702783"
+      }
+    ]
+  },
+  "kling45": {
+    "reviewedAt": "2026-12-16",
+    "summary": "Kling 4.5 Preview is Kuaishou's December 2026 flagship update, focused on long single-pass storytelling, complex motion and camera work, character performance and multilingual audio. It adds a 480p Draft Mode and an API Precision Mode.",
+    "specs": [
+      {
+        "label": "Developer",
+        "value": "Kuaishou (Kling AI)"
+      },
+      {
+        "label": "Released",
+        "value": "December 14, 2026 (Preview; subscribers first, API for select enterprise customers)"
+      },
+      {
+        "label": "Clip length",
+        "value": "3–45 seconds in one pass"
+      },
+      {
+        "label": "Resolution",
+        "value": "480p Draft Mode, 1080p final output"
+      },
+      {
+        "label": "Aspect ratios",
+        "value": "21:9, 16:9, 1:1, 9:16, 4:3, 3:4, adaptive"
+      },
+      {
+        "label": "Prompt limit",
+        "value": "Up to 16,000 tokens"
+      },
+      {
+        "label": "Inputs",
+        "value": "Text-to-video, image-to-video, first/last-frame control"
+      },
+      {
+        "label": "References",
+        "value": "Start/end frames only — no multi-image or video omni-reference in the Preview (Kling API capability map)"
+      },
+      {
+        "label": "Native audio",
+        "value": "Yes — dialogue, music and sound effects generated with the video, with lip-sync across dozens of languages and dialects"
+      },
+      {
+        "label": "Modes",
+        "value": "Draft Mode (480p then 1080p) and API Precision Mode for script/storyboard control"
+      },
+      {
+        "label": "Status",
+        "value": "Preview; the full Kling 4.5 release is still in development"
+      }
+    ],
+    "sources": [
+      {
+        "label": "Kling 4.5 Preview release note (Kling AI)",
+        "url": "https://kling.ai/release-note/release-notes/Kling_4_5_Preview"
+      },
+      {
+        "label": "Kling API video capability map",
+        "url": "https://kling.ai/document-api/guides/capability-map/video.md"
+      },
+      {
+        "label": "Kling 4.5 Preview launch report (IT之家)",
+        "url": "https://www.ithome.com/1/041/808.htm"
+      },
+      {
+        "label": "Kling 4.5 Preview launch report (The Paper via Sohu)",
+        "url": "https://www.sohu.com/a/1114982651_260616"
+      }
+    ]
+  },
+  "kling4flash": {
+    "reviewedAt": "2026-12-16",
+    "summary": "Kling 4.0 Flash is the fast, lighter tier of Kling 4.0; the full Kling 4.0 adds longer takes, 4K HDR, multi-shot storytelling, omni-reference and native stereo audio.",
+    "specs": [
+      {
+        "label": "Developer",
+        "value": "Kuaishou (Kling AI)"
+      },
+      {
+        "label": "Released",
+        "value": "Flash early access September 28, 2026; full Kling 4.0 October 15, 2026"
+      },
+      {
+        "label": "Clip length",
+        "value": "Flash 3–20 seconds; full Kling 4.0 3–30 seconds"
+      },
+      {
+        "label": "Resolution",
+        "value": "Flash 720p SDR; full Kling 4.0 720p / 1080p / 4K (HDR at 1080p and 4K)"
+      },
+      {
+        "label": "Aspect ratios",
+        "value": "21:9, 16:9, 1:1, 9:16, 4:3, 3:4, adaptive"
+      },
+      {
+        "label": "Inputs",
+        "value": "Text, image and video; first/last frame on the full model (Flash supports first frame only)"
+      },
+      {
+        "label": "Keyframes",
+        "value": "Up to 10 on the full Kling 4.0"
+      },
+      {
+        "label": "Omni references",
+        "value": "Full model up to 10 images and 5 videos (≤30s combined), up to 7 elements and 15 reference items; Flash up to 10 images and 5 videos (≤20s combined), up to 7 elements"
+      },
+      {
+        "label": "Native audio",
+        "value": "Yes on both tiers (Kling API capability map); the full model adds dual-channel stereo with multilingual lip-sync"
+      },
+      {
+        "label": "Editing",
+        "value": "Add / modify / remove subjects and backgrounds; adjust style, weather and color; replicate a reference video's camera language"
+      },
+      {
+        "label": "Access",
+        "value": "klingai.com and Kling API (kling-4.0 / kling-4.0-flash)"
+      }
+    ],
+    "sources": [
+      {
+        "label": "Kling 4.0 launch announcement (GlobeNewswire)",
+        "url": "https://www.globenewswire.com/news-release/2026/10/16/3382768/0/en/kling-ai-officially-launches-next-generation-kling-4-0-raising-the-bar-for-professional-grade-video-models.html"
+      },
+      {
+        "label": "Kling 4.0 feature breakdown (AI-bot)",
+        "url": "https://ai-bot.cn/kling-4-0/"
+      },
+      {
+        "label": "Flash vs full model specs (SeedVideo AI)",
+        "url": "https://www.seeddance.io/zh/models/kling-4-0"
+      },
+      {
+        "label": "Kling API video capability map",
+        "url": "https://kling.ai/document-api/guides/capability-map/video.md"
+      }
+    ]
+  },
+  "kling3": {
+    "reviewedAt": "2026-12-16",
+    "summary": "Kling 3.0 (kling-v3) adds native audio, stronger element consistency and multi-shot storytelling to the Kling 3 line. Kling 3.0 Turbo is a faster tier, while Kling 3.0 Omni adds all-in-one multimodal input and voice-driven characters.",
+    "specs": [
+      {
+        "label": "Developer",
+        "value": "Kuaishou (Kling AI)"
+      },
+      {
+        "label": "Model family",
+        "value": "Kling 3.0, Kling 3.0 Turbo and Kling 3.0 Omni"
+      },
+      {
+        "label": "Clip length",
+        "value": "3–15 seconds"
+      },
+      {
+        "label": "Resolution",
+        "value": "720p / 1080p / 4K (Turbo: 720p / 1080p)"
+      },
+      {
+        "label": "Aspect ratios",
+        "value": "16:9, 1:1, 9:16"
+      },
+      {
+        "label": "Inputs",
+        "value": "Text, image and video (Turbo: text and image)"
+      },
+      {
+        "label": "Native audio",
+        "value": "Supported on Kling 3.0 and 3.0 Turbo"
+      },
+      {
+        "label": "Multi-shot",
+        "value": "Supported — multi-shot storytelling via a storyboard format"
+      },
+      {
+        "label": "First/last frame",
+        "value": "Supported on Kling 3.0"
+      },
+      {
+        "label": "Omni references",
+        "value": "Kling 3.0 Omni: multimodal input with voice-driven characters; base Kling 3.0 does not take omni-reference sets"
+      },
+      {
+        "label": "Access",
+        "value": "Kling AI app and API (kling-v3, kling-3.0-turbo, kling-v3-omni)"
+      }
+    ],
+    "sources": [
+      {
+        "label": "Kling API video capability map",
+        "url": "https://kling.ai/document-api/guides/capability-map/video.md"
+      },
+      {
+        "label": "Kling 3.0 text-to-video API docs",
+        "url": "https://kling.ai/document-api/api/video/3-0-omni/text-to-video"
+      }
+    ]
+  },
+  "kling26": {
+    "reviewedAt": "2026-12-16",
+    "summary": "Kling 2.6 is the 1080p tier of the Kling 2 line with optional native audio and voice reference for dialogue; 720p renders are silent-only.",
+    "specs": [
+      {
+        "label": "Developer",
+        "value": "Kuaishou (Kling AI)"
+      },
+      {
+        "label": "Clip length",
+        "value": "5 or 10 seconds"
+      },
+      {
+        "label": "Resolution",
+        "value": "720p / 1080p (720p is silent-only; 1080p supports audio or silent output)"
+      },
+      {
+        "label": "Aspect ratios",
+        "value": "16:9, 1:1, 9:16"
+      },
+      {
+        "label": "Inputs",
+        "value": "Text, image and video"
+      },
+      {
+        "label": "First/last frame",
+        "value": "Supported at 1080p silent"
+      },
+      {
+        "label": "Voice reference",
+        "value": "Supported; audio-enabled output is 1080p"
+      },
+      {
+        "label": "Shots",
+        "value": "Single-shot only"
+      },
+      {
+        "label": "Access",
+        "value": "Kling AI app and API (kling-v2-6)"
+      }
+    ],
+    "sources": [
+      {
+        "label": "Kling API video capability map",
+        "url": "https://kling.ai/document-api/guides/capability-map/video.md"
+      }
+    ]
+  },
+  "klingo1": {
+    "reviewedAt": "2026-12-16",
+    "summary": "Kling O1 is Kuaishou's unified multimodal video model: natural-language instructions combine images, video and elements for reference-based generation, keyframe interpolation, video inpainting, stylization and extension.",
+    "specs": [
+      {
+        "label": "Developer",
+        "value": "Kuaishou (Kling AI)"
+      },
+      {
+        "label": "Released",
+        "value": "December 2025"
+      },
+      {
+        "label": "Clip length",
+        "value": "3–10 seconds"
+      },
+      {
+        "label": "Resolution",
+        "value": "720p / 1080p"
+      },
+      {
+        "label": "Aspect ratios",
+        "value": "16:9, 1:1, 9:16"
+      },
+      {
+        "label": "Inputs",
+        "value": "Text, images and video"
+      },
+      {
+        "label": "References",
+        "value": "Up to 1 reference video (3–10s), multi-image elements, first frame only (5s or 10s)"
+      },
+      {
+        "label": "Capabilities",
+        "value": "Reference-based generation, text-to-video, keyframe interpolation, video inpainting, transformation, stylization and video extension"
+      },
+      {
+        "label": "Native audio",
+        "value": "Not supported"
+      },
+      {
+        "label": "Access",
+        "value": "Kling AI API (kling-video-o1)"
+      }
+    ],
+    "sources": [
+      {
+        "label": "Kling O1 user guide (Kling AI)",
+        "url": "https://kling.ai/quickstart/klingai-video-o1-user-guide"
+      },
+      {
+        "label": "Kling API video capability map",
+        "url": "https://kling.ai/document-api/guides/capability-map/video.md"
+      }
+    ]
+  },
+  "pixverse7": {
+    "reviewedAt": "2026-12-16",
+    "summary": "PixVerse V7 (December 2026) is built around long single-pass generation: 3–60 second clips up to 2K, 0.1-second timeline prompts, up to 40 shots and native audio, with up to 30 image, 5 video and 5 audio references.",
+    "specs": [
+      {
+        "label": "Developer",
+        "value": "PixVerse (AIShi Technology / 爱诗科技)"
+      },
+      {
+        "label": "Released",
+        "value": "December 15, 2026"
+      },
+      {
+        "label": "Clip length",
+        "value": "3–60 seconds in integer steps (default 5); 60-second generation is a beta capability"
+      },
+      {
+        "label": "Resolution",
+        "value": "480p (default), 720p, 1080p, 2K (1440p)"
+      },
+      {
+        "label": "Aspect ratios",
+        "value": "16:9, 4:3, 1:1, 3:4, 9:16, 21:9, 3:2, 2:3"
+      },
+      {
+        "label": "Prompt length",
+        "value": "Up to 20,000 characters"
+      },
+      {
+        "label": "Timeline control",
+        "value": "0.1-second timestamp cues; up to 40 shots per generation"
+      },
+      {
+        "label": "References",
+        "value": "Up to 30 images, 5 videos (≤30s total) and 5 audio clips (≤30s total)"
+      },
+      {
+        "label": "Modes",
+        "value": "Text-to-video, image-to-video and reference-to-video; native audio and multi-shot"
+      },
+      {
+        "label": "Speed",
+        "value": "480p image-to-video for a 30-second clip in about 100 seconds — stated at roughly 1/5 the time of comparable flagships"
+      }
+    ],
+    "sources": [
+      {
+        "label": "PixVerse V7 release announcement (PixVerse)",
+        "url": "https://pixverse.ai/zh/blog/pixverse-unveils-v7"
+      },
+      {
+        "label": "PixVerse V7 model guide (PixVerse)",
+        "url": "https://app.pixverse.ai/guide/pixverse-v7"
+      },
+      {
+        "label": "PixVerse V7 launch report (Science and Technology Daily)",
+        "url": "https://www.stdaily.com/web/gdxw/2026-12/15/content_630273.html"
+      }
+    ]
+  },
+  "pixverse": {
+    "reviewedAt": "2026-12-16",
+    "summary": "This entry covers the PixVerse V6 family (V6 and V6 Max, 2026); for the December 2026 release, see the PixVerse V7 entry.",
+    "specs": [
+      {
+        "label": "Developer",
+        "value": "PixVerse (AIShi Technology)"
+      },
+      {
+        "label": "Released",
+        "value": "V6 on March 31, 2026; V6 Max in October 2026"
+      },
+      {
+        "label": "Clip length",
+        "value": "1–15 seconds"
+      },
+      {
+        "label": "Resolution",
+        "value": "360p / 540p / 720p / 1080p"
+      },
+      {
+        "label": "Audio",
+        "value": "Native dialogue, sound effects and ambience generated with the video"
+      },
+      {
+        "label": "Modes",
+        "value": "Text-to-video, image-to-video, first/last-frame and reference-to-video with 2–7 subject images"
+      },
+      {
+        "label": "Multi-shot",
+        "value": "Wide / medium / close-up switching within one generation"
+      },
+      {
+        "label": "Access",
+        "value": "PixVerse app and API"
+      }
+    ],
+    "sources": [
+      {
+        "label": "PixVerse V6 — official model page",
+        "url": "https://pixverse.ai/zh/model/pixverse-v6"
+      },
+      {
+        "label": "V6 / V6 Max workflow specs (ComfyUI docs)",
+        "url": "https://docs.comfy.org/zh/tutorials/partner-nodes/pixverse/pixverse-v6"
+      },
+      {
+        "label": "V6 mode reference (Alibaba Cloud Model Studio)",
+        "url": "https://help.aliyun.com/zh/model-studio/pixverse-v6-r2v"
+      }
+    ]
+  },
+  "happywan": {
+    "reviewedAt": "2026-12-16",
+    "summary": "HappyWan is Alibaba's December 2026 all-in-one video model built by the ATH Multimodal Generation Lab on Wan and HappyHorse technology. It generates up to 45 seconds in one pass with native audio, accepts up to 70 reference assets and supports editing and extension.",
+    "specs": [
+      {
+        "label": "Developer",
+        "value": "Alibaba (ATH Multimodal Generation Lab; built on Wan + HappyHorse)"
+      },
+      {
+        "label": "Released",
+        "value": "December 2026 (HappyWan and the faster HappyWan Prime)"
+      },
+      {
+        "label": "Clip length",
+        "value": "2–45 seconds in one pass"
+      },
+      {
+        "label": "Resolution",
+        "value": "480p / 720p / 1080p"
+      },
+      {
+        "label": "Frame rate",
+        "value": "24 fps (API default)"
+      },
+      {
+        "label": "Aspect ratios",
+        "value": "16:9, 9:16, 1:1, 4:3, 3:4, 21:9"
+      },
+      {
+        "label": "Prompt length",
+        "value": "Up to 25,000 characters (API)"
+      },
+      {
+        "label": "References",
+        "value": "Up to 70 assets — 50 images, 10 videos and 10 audio clips"
+      },
+      {
+        "label": "Modes",
+        "value": "Text-to-video, image-to-video (first/last frame), reference-to-video, video editing and video extension"
+      },
+      {
+        "label": "Native audio",
+        "value": "Dialogue, sound effects, ambience and music; dozens of languages and dialects; timestamp-level editing"
+      },
+      {
+        "label": "Variants",
+        "value": "HappyWan Prime (faster tier with the same capabilities)"
+      },
+      {
+        "label": "Access",
+        "value": "Alibaba Cloud Model Studio API; consumer access including LibTV"
+      }
+    ],
+    "sources": [
+      {
+        "label": "HappyWan API reference (Alibaba Cloud Model Studio)",
+        "url": "https://www.alibabacloud.com/help/en/model-studio/happywan-video-generation-api-reference"
+      },
+      {
+        "label": "HappyWan release and feature notes (HappyWan)",
+        "url": "https://happy-wan.tv/updates"
+      },
+      {
+        "label": "HappyWan launch report (Sina Finance / 新浪财经)",
+        "url": "https://cj.sina.com.cn/articles/view/1905628462/7195952e01901saz8"
+      }
+    ]
+  },
+  "happyhorse": {
+    "reviewedAt": "2026-12-16",
+    "summary": "HappyHorse 1.1 is an Alibaba video model for prompt- or image-guided clips of 3–15 seconds at up to 1080p, with image-reference generation; its technology was folded into the HappyWan model in December 2026.",
+    "specs": [
+      {
+        "label": "Developer",
+        "value": "Alibaba (HappyHorse team)"
+      },
+      {
+        "label": "Clip length",
+        "value": "3–15 seconds (integer, default 5)"
+      },
+      {
+        "label": "Resolution",
+        "value": "720P / 1080P"
+      },
+      {
+        "label": "Aspect ratios",
+        "value": "16:9, 9:16, 1:1, 4:3, 3:4"
+      },
+      {
+        "label": "Prompt length",
+        "value": "Up to 2,500 characters"
+      },
+      {
+        "label": "Inputs",
+        "value": "Text-to-video, image-to-video (first frame) or reference generation with 1–9 image URLs (forms are mutually exclusive)"
+      },
+      {
+        "label": "Audio",
+        "value": "Not part of the API contract; source-video and audio references are not accepted"
+      },
+      {
+        "label": "Access",
+        "value": "Third-party APIs such as SnapGen and Leonardo.AI"
+      },
+      {
+        "label": "Successor",
+        "value": "HappyWan merges the Wan and HappyHorse teams' technology (see the HappyWan entry)"
+      }
+    ],
+    "sources": [
+      {
+        "label": "HappyHorse 1.1 API manual (SnapGen)",
+        "url": "https://docs.snapgen.org/api-manual/video/happyhorse-1-1"
+      },
+      {
+        "label": "HappyHorse 1.1 API docs (Leonardo.AI)",
+        "url": "https://docs.leonardo.ai/docs/happy-horse-11.md"
+      },
+      {
+        "label": "HappyWan launch report (Sina Finance / 新浪财经)",
+        "url": "https://cj.sina.com.cn/articles/view/1905628462/7195952e01901saz8"
+      }
+    ]
+  },
+  "wan3": {
+    "reviewedAt": "2026-12-16",
+    "summary": "Wan 3.0 is Alibaba's all-in-one video model for text, image and reference generation with native audio, up to 30-second takes at 30fps and up to 20 multimodal reference assets.",
+    "specs": [
+      {
+        "label": "Developer",
+        "value": "Alibaba (Wan / Tongyi Wanxiang team)"
+      },
+      {
+        "label": "Clip length",
+        "value": "2–30 seconds (default 5; smart-duration option); with video input, input + output ≤30 seconds"
+      },
+      {
+        "label": "Resolution",
+        "value": "480P / 720P / 1080P (default 1080P)"
+      },
+      {
+        "label": "Frame rate",
+        "value": "30 fps"
+      },
+      {
+        "label": "Aspect ratios",
+        "value": "adaptive (default), 21:9, 16:9, 4:3, 1:1, 3:4, 9:16"
+      },
+      {
+        "label": "Prompt length",
+        "value": "Up to 20,000 characters"
+      },
+      {
+        "label": "References",
+        "value": "Up to 20 multimodal reference assets (images, video, audio, documents and web pages), with per-type caps of 10 images, 5 videos and 5 audio clips (videos ≤15s combined, audio ≤15s combined)"
+      },
+      {
+        "label": "Modes",
+        "value": "Text-to-video, image-to-video (first/last frame), omni-reference, video editing and extension"
+      },
+      {
+        "label": "Native audio",
+        "value": "Dialogue, BGM and sound effects"
+      },
+      {
+        "label": "Model IDs",
+        "value": "wan3.0-video and wan3.0-video-prime"
+      }
+    ],
+    "sources": [
+      {
+        "label": "Wan 3.0 video generation guide (Alibaba Cloud)",
+        "url": "https://help.aliyun.com/zh/model-studio/wan3-video-generation-guide"
+      },
+      {
+        "label": "Wan 3.0 API reference (Alibaba Cloud)",
+        "url": "https://www.alibabacloud.com/help/en/model-studio/wan3-video-generation-api-reference"
+      },
+      {
+        "label": "Wan 3.0 in ComfyUI (ComfyUI blog)",
+        "url": "https://blog.comfy.org/p/wan-30-in-comfyui-native-30-second"
+      }
+    ]
+  },
+  "magi2": {
+    "reviewedAt": "2026-12-16",
+    "summary": "MAGI-2 is Sand.ai's 480B-parameter MoE video model (about 28B active parameters) that generates 4–30 second, 1080p clips with native audio, supports up to 20 reference assets and video editing, and is slated for open weights.",
+    "specs": [
+      {
+        "label": "Developer",
+        "value": "Sand.ai"
+      },
+      {
+        "label": "Released",
+        "value": "November 24, 2026"
+      },
+      {
+        "label": "Architecture",
+        "value": "480B total parameters, ~28B active (Mixture-of-Experts); 4T training tokens"
+      },
+      {
+        "label": "Clip length",
+        "value": "4–30 seconds in a single pass"
+      },
+      {
+        "label": "Resolution",
+        "value": "1080p at 25 fps"
+      },
+      {
+        "label": "Native audio",
+        "value": "Generated with the video"
+      },
+      {
+        "label": "References",
+        "value": "Up to 20 — 10 images, 5 videos and 5 audio clips (reference video/audio ≤30s each)"
+      },
+      {
+        "label": "Prompt length",
+        "value": "Up to 20,000 characters"
+      },
+      {
+        "label": "Modes",
+        "value": "Text-to-video, image/reference-to-video, single-take or multi-shot narratives, video editing"
+      },
+      {
+        "label": "Open weights",
+        "value": "Full model weights announced for staged release; MAGI-2 Preview weights are already public"
+      },
+      {
+        "label": "Access",
+        "value": "Sand.ai API (application-based at launch); LibTV for individual creators"
+      }
+    ],
+    "sources": [
+      {
+        "label": "MAGI-2 launch report (Shanghai Securities News / cnstock)",
+        "url": "https://m.cnstock.com/commonDetail/833387"
+      },
+      {
+        "label": "MAGI-2 launch report (IT之家 / ifeng)",
+        "url": "https://tech.ifeng.com/c/8yLC3GkOApk"
+      },
+      {
+        "label": "MAGI-2 hands-on comparison (PingWest)",
+        "url": "https://www.pingwest.com/a/319898"
+      },
+      {
+        "label": "MAGI-2 vs Seedance 2.5 specs and deployment (Qiniu news)",
+        "url": "https://news.qiniu.com/articles/magi-2-vs-seedance-2-5"
+      }
+    ]
+  },
+  "minimaxh3": {
+    "reviewedAt": "2026-12-16",
+    "summary": "MiniMax H3 (Hailuo 3) is MiniMax's omni-modal video model: it reads text, images, video and audio, outputs up to 2K 24fps video with 32kHz stereo audio, and has 33B open weights.",
+    "specs": [
+      {
+        "label": "Developer",
+        "value": "MiniMax (consumer app: Hailuo AI)"
+      },
+      {
+        "label": "Released",
+        "value": "July 31, 2026; open weights August 3, 2026; faster H3 Max variant August 30, 2026"
+      },
+      {
+        "label": "Clip length",
+        "value": "4–15 seconds (extendable to roughly 30 with the Extend tool)"
+      },
+      {
+        "label": "Resolution",
+        "value": "768P default (short side 768px); up to 2K with H3-Regenerate-2K"
+      },
+      {
+        "label": "Frame rate",
+        "value": "24 fps"
+      },
+      {
+        "label": "Aspect ratios",
+        "value": "21:9, 16:9, 4:3, 1:1, 3:4, 9:16 and adaptive"
+      },
+      {
+        "label": "References",
+        "value": "Up to 9 images, 3 videos (each 2–15s, total ≤15s) and 3 audio clips (total ≤15s); at most 12 files combined"
+      },
+      {
+        "label": "Native audio",
+        "value": "32kHz stereo audio"
+      },
+      {
+        "label": "Languages",
+        "value": "11 stable dialogue languages"
+      },
+      {
+        "label": "Open weights",
+        "value": "33B dense H3-Base transformer under the MiniMax H3 Community License"
+      },
+      {
+        "label": "Access",
+        "value": "Hailuo AI app, MiniMax open-platform API (model ID MiniMax-H3), or self-hosted weights"
+      }
+    ],
+    "sources": [
+      {
+        "label": "MiniMax H3 — official model card",
+        "url": "https://huggingface.co/MiniMaxAI/MiniMax-H3"
+      },
+      {
+        "label": "MiniMax H3 open-source announcement (MiniMax)",
+        "url": "https://www.minimax.cn/news/minimax-h3-open-source"
+      },
+      {
+        "label": "MiniMax H3 video generation guide (MiniMax)",
+        "url": "https://platform.minimaxi.com/docs/guides/video-generation"
+      },
+      {
+        "label": "H3 / Hailuo 3 capability guide (OrcaRouter)",
+        "url": "https://www.orcarouter.ai/zh-CN/blog/minimax-h3-hailuo-3-explained"
+      },
+      {
+        "label": "Open-weight deployment notes (RunPod)",
+        "url": "https://www.runpod.io/blog/minimax-h3-the-open-weight-omni-modal-video-model-and-what-it-takes-to-run-it"
+      }
+    ]
+  },
+  "veo3": {
+    "reviewedAt": "2026-12-16",
+    "summary": "Veo 3 is Google's generative video model with always-on native audio and 4–8 second clips at up to 1080p; the Veo 3.1 update adds up to three reference images and video extension.",
+    "specs": [
+      {
+        "label": "Developer",
+        "value": "Google DeepMind"
+      },
+      {
+        "label": "Model family",
+        "value": "Veo 3 and Veo 3 Fast; Veo 3.1 and Veo 3.1 Fast"
+      },
+      {
+        "label": "Clip length",
+        "value": "4, 6 or 8 seconds"
+      },
+      {
+        "label": "Resolution",
+        "value": "720p (default) or 1080p (8-second clips only)"
+      },
+      {
+        "label": "Frame rate",
+        "value": "24 fps"
+      },
+      {
+        "label": "Aspect ratios",
+        "value": "16:9, 9:16"
+      },
+      {
+        "label": "Inputs",
+        "value": "Text-to-video and image-to-video"
+      },
+      {
+        "label": "Native audio",
+        "value": "Always on — dialogue, sound effects and ambience"
+      },
+      {
+        "label": "References",
+        "value": "Veo 3 has no reference images; Veo 3.1 adds up to 3 style/content reference images"
+      },
+      {
+        "label": "Extension",
+        "value": "Video extension supported in Veo 3.1"
+      },
+      {
+        "label": "Access",
+        "value": "Gemini API, Google AI Studio and Vertex AI"
+      }
+    ],
+    "sources": [
+      {
+        "label": "Veo API documentation (Google AI for Developers)",
+        "url": "https://ai.google.dev/gemini-api/docs/veo"
+      },
+      {
+        "label": "Veo model parameters (Google AI for Developers)",
+        "url": "https://ai.google.dev/gemini-api/docs/veo.md.txt"
+      }
+    ]
+  },
+  "sora2": {
+    "reviewedAt": "2026-12-16",
+    "summary": "Sora 2 is OpenAI's video model for text- and image-to-video with synchronized audio, generating 4, 8 or 12 second clips with remix controls; Sora 2 Pro adds higher resolutions.",
+    "specs": [
+      {
+        "label": "Developer",
+        "value": "OpenAI"
+      },
+      {
+        "label": "Released",
+        "value": "2025 (Sora 2 and Sora 2 Pro)"
+      },
+      {
+        "label": "Clip length",
+        "value": "4, 8 or 12 seconds"
+      },
+      {
+        "label": "Resolution",
+        "value": "Sora 2: 720p (1280×720 or 720×1280); Sora 2 Pro: up to 1080p with extra sizes such as 1792×1024 and 1024×1792"
+      },
+      {
+        "label": "Audio",
+        "value": "Native synchronized dialogue, sound effects and ambience"
+      },
+      {
+        "label": "Inputs",
+        "value": "Text-to-video, image-to-video (first-frame reference image) and remix of a previous generation"
+      },
+      {
+        "label": "Prompting",
+        "value": "Natural-language prompts with optional reference image"
+      },
+      {
+        "label": "Access",
+        "value": "OpenAI API, Sora app and Microsoft Foundry"
+      }
+    ],
+    "sources": [
+      {
+        "label": "Sora 2 video generation parameters (Microsoft Learn)",
+        "url": "https://learn.microsoft.com/en-sg/training/modules/generate-video-with-foundry/3-generate-video-from-prompt?pivots=video"
+      },
+      {
+        "label": "Sora 2 model reference (Prodia)",
+        "url": "https://docs.prodia.com/models/sora-2/"
+      },
+      {
+        "label": "Sora 2 Pro API reference (Lumenfall)",
+        "url": "https://lumenfall.ai/models/openai/sora-2-pro/api?mode=text-to-video"
+      }
+    ]
+  },
+  "geminiomniflash": {
+    "reviewedAt": "2026-12-16",
+    "summary": "Gemini Omni Flash is Google's fast conversational video model: it generates and edits videos up to 10 seconds at 720p/24fps from text, images or video, with native audio and a roughly 1M-token context.",
+    "specs": [
+      {
+        "label": "Developer",
+        "value": "Google"
+      },
+      {
+        "label": "Status",
+        "value": "Preview — model ID gemini-omni-flash-preview; Gemini Omni 1.1 Flash Preview also available"
+      },
+      {
+        "label": "Clip length",
+        "value": "3–10 seconds"
+      },
+      {
+        "label": "Output",
+        "value": "720p at 24 fps"
+      },
+      {
+        "label": "Native audio",
+        "value": "Audio generated with the video; maximum length with or without audio is 10 seconds"
+      },
+      {
+        "label": "Inputs",
+        "value": "Text, images and video (video up to 10 seconds for editing)"
+      },
+      {
+        "label": "Modes",
+        "value": "Text-to-video, image-to-video, reference-to-video, first/last-frame generation, video editing and video extension"
+      },
+      {
+        "label": "Editing",
+        "value": "Conversational refinement through the Interactions API"
+      },
+      {
+        "label": "Context window",
+        "value": "1,048,576 tokens"
+      },
+      {
+        "label": "Limitations",
+        "value": "Video upscaling is not supported"
+      }
+    ],
+    "sources": [
+      {
+        "label": "Gemini Omni Flash model page (Google AI for Developers)",
+        "url": "https://ai.google.dev/gemini-api/docs/models/gemini-omni-flash?hl=zh-cn"
+      },
+      {
+        "label": "Gemini Omni 1.1 Flash Preview docs (Google Cloud)",
+        "url": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/gemini/omni-1-1-flash?hl=en"
+      }
+    ]
+  },
+  "viduq3": {
+    "reviewedAt": "2026-12-16",
+    "summary": "Vidu Q3 is Shengshu's video model for 3–16 second clips up to 1080p with native audio, intelligent shot switching, multi-camera consistency and reference-to-video with up to 7 subjects.",
+    "specs": [
+      {
+        "label": "Developer",
+        "value": "Shengshu Technology (Vidu)"
+      },
+      {
+        "label": "Clip length",
+        "value": "3–16 seconds (default 5)"
+      },
+      {
+        "label": "Resolution",
+        "value": "540p / 720p (default) / 1080p"
+      },
+      {
+        "label": "Aspect ratios",
+        "value": "1:1, 16:9, 9:16, 3:4, 4:3, auto"
+      },
+      {
+        "label": "Native audio",
+        "value": "On by default (dialogue and background sound); silent output is optional"
+      },
+      {
+        "label": "References",
+        "value": "Reference-to-video supports up to 7 image/text subjects, each with up to 3 images; image-reference mode accepts 1–7 images"
+      },
+      {
+        "label": "Features",
+        "value": "Smart shot switching, multi-camera consistency and subject consistency"
+      },
+      {
+        "label": "Access",
+        "value": "Vidu API (viduq3 / viduq3-turbo) and the Vidu platform"
+      }
+    ],
+    "sources": [
+      {
+        "label": "Vidu Q3 reference-to-video API docs (Vidu)",
+        "url": "https://platform.vidu.cn/docs/api-reference/video-models/vidu-q3/reference-to-video"
+      },
+      {
+        "label": "Vidu Q3 subjects reference API docs (Vidu)",
+        "url": "https://platform.vidu.cn/docs/api-reference/video-models/vidu-q3/reference-to-video-subject"
+      }
+    ]
+  },
+  "ltx23": {
+    "reviewedAt": "2026-12-16",
+    "summary": "LTX-2.3 is Lightricks' 22B-parameter open-weight video model, generating up to 20 seconds at up to 4K/50fps with synchronized stereo audio, locally or via API.",
+    "specs": [
+      {
+        "label": "Developer",
+        "value": "Lightricks (LTX)"
+      },
+      {
+        "label": "Model",
+        "value": "LTX-2.3 (22B parameters, upgraded from 19B)"
+      },
+      {
+        "label": "Clip length",
+        "value": "Up to 20 seconds per clip"
+      },
+      {
+        "label": "Resolution",
+        "value": "Up to 4K at 50 fps"
+      },
+      {
+        "label": "Audio",
+        "value": "Synchronized audio and video in a single forward pass; 24kHz stereo"
+      },
+      {
+        "label": "Modes",
+        "value": "Text-to-video and image-to-video; Fast and Pro modes; native 9:16 portrait"
+      },
+      {
+        "label": "Open weights",
+        "value": "LTX Desktop under Apache 2.0 — fully open weights with commercial use allowed"
+      },
+      {
+        "label": "Local generation",
+        "value": "Runs on consumer GPUs through LTX Desktop"
+      }
+    ],
+    "sources": [
+      {
+        "label": "LTX release notes",
+        "url": "https://ltx.io/release-notes?flowId=ltx_studio_n"
+      },
+      {
+        "label": "LTX-2.3 20-second video guide (LTX blog)",
+        "url": "https://ltx.io/blog/how-to-generate-20-second-ai-videos"
+      }
+    ]
+  },
+  "gen45": {
+    "reviewedAt": "2026-12-16",
+    "summary": "Runway Gen-4.5 is Runway's text- and image-to-video model with realistic motion and scene control; Runway's consumer update adds native audio and long-form multi-shot generation.",
+    "specs": [
+      {
+        "label": "Developer",
+        "value": "Runway"
+      },
+      {
+        "label": "Model",
+        "value": "Gen-4.5 (API model ID gen4.5)"
+      },
+      {
+        "label": "Clip length",
+        "value": "2–10 seconds (Runway Dev API)"
+      },
+      {
+        "label": "Resolution",
+        "value": "1280×720 or 720×1280 (Runway Dev API ratio)"
+      },
+      {
+        "label": "Prompt length",
+        "value": "Up to 1,000 characters"
+      },
+      {
+        "label": "Inputs",
+        "value": "Text-to-video and image-to-video (first-frame image)"
+      },
+      {
+        "label": "Aspect ratios",
+        "value": "16:9 landscape / 9:16 portrait"
+      },
+      {
+        "label": "Audio & multi-shot",
+        "value": "Native audio and long-form multi-shot generation added in Runway's Gen-4.5 update (one-minute videos with dialogue per press coverage)"
+      },
+      {
+        "label": "Access",
+        "value": "Runway API and Runway web app"
+      }
+    ],
+    "sources": [
+      {
+        "label": "Runway Dev API reference",
+        "url": "https://docs.dev.runwayml.com/api.md"
+      },
+      {
+        "label": "Runway Gen-4.5 API docs (Venice)",
+        "url": "https://docs.venice.ai/models/runway-gen-4-5"
+      },
+      {
+        "label": "Runway Gen-4.5 native audio and multi-shot update (TechCrunch)",
+        "url": "https://techcrunch.com/2025/12/11/runway-releases-its-first-world-model-adds-native-audio-to-latest-video-model/"
+      }
+    ]
+  },
+  "ray314": {
+    "reviewedAt": "2026-12-16",
+    "summary": "Ray3.14 is Luma's premium video model with native 1080p output, 24fps, 5/10-second text-to-video, video extension to about 30 seconds and Modify Video up to 18 seconds.",
+    "specs": [
+      {
+        "label": "Developer",
+        "value": "Luma AI"
+      },
+      {
+        "label": "Model",
+        "value": "Ray3.14 (also called Ray3 Pi)"
+      },
+      {
+        "label": "Clip length",
+        "value": "Text-to-video 5 or 10 seconds; image-to-video 5 seconds; extension to ~30 seconds; Modify Video up to 18 seconds"
+      },
+      {
+        "label": "Resolution",
+        "value": "Draft, 540p, 720p and 1080p; upscaling to 4K"
+      },
+      {
+        "label": "Frame rate",
+        "value": "24 fps"
+      },
+      {
+        "label": "Modes",
+        "value": "Text-to-video, image-to-video, keyframes and video-to-video (Modify Video)"
+      },
+      {
+        "label": "References",
+        "value": "Character references are not supported in Ray3.14"
+      },
+      {
+        "label": "Looping",
+        "value": "Available at 540p"
+      },
+      {
+        "label": "Access",
+        "value": "Luma Dream Machine (Draft Mode available)"
+      }
+    ],
+    "sources": [
+      {
+        "label": "Ray3.14 release note (Luma Labs)",
+        "url": "https://lumalabs.ai/news/ray3%5F14"
+      },
+      {
+        "label": "Ray3.14 user guide (Luma Labs)",
+        "url": "https://lumalabs.ai/learning-hub/ray314-user-guide"
+      },
+      {
+        "label": "Ray3.14 FAQ (Luma Labs)",
+        "url": "https://lumalabs.ai/learning-hub/ray3-faq"
+      }
+    ]
+  },
+  "hailuo": {
+    "reviewedAt": "2026-12-16",
+    "summary": "Hailuo is MiniMax's consumer video model line. Hailuo 2.3 generates 6- or 10-second clips up to 1080p at 24fps; MiniMax H3 is the newer omni-modal model covered in its own entry.",
+    "specs": [
+      {
+        "label": "Developer",
+        "value": "MiniMax (Hailuo AI)"
+      },
+      {
+        "label": "Latest listed version",
+        "value": "Hailuo 2.3 (with a faster 2.3-Fast image-to-video variant), listed under Legacy Models on MiniMax's platform; Hailuo 02 also available"
+      },
+      {
+        "label": "Clip length",
+        "value": "6 or 10 seconds"
+      },
+      {
+        "label": "Resolution",
+        "value": "1080p at 6s; 768p at 6s or 10s (Hailuo 02 adds 512p)"
+      },
+      {
+        "label": "Frame rate",
+        "value": "24 fps"
+      },
+      {
+        "label": "Modes",
+        "value": "Text-to-video and image-to-video"
+      },
+      {
+        "label": "Access",
+        "value": "Hailuo AI app and MiniMax platform"
+      },
+      {
+        "label": "Related",
+        "value": "MiniMax H3 — newer omni-modal video model (see the MiniMax H3 entry)"
+      }
+    ],
+    "sources": [
+      {
+        "label": "MiniMax models overview",
+        "url": "https://platform.minimax.io/docs/guides/models-intro"
+      },
+      {
+        "label": "Hailuo 2.3 model page",
+        "url": "https://hailuoai.video/zh-Intl/tools/hailuo-2-3-model"
+      }
+    ]
+  }
+}

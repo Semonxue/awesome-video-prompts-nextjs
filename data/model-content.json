@@ -4,16 +4,7 @@
     "summary": "Browse copy-ready Seedance 2.5 video prompts with writing tips, featured examples and the full prompt text — native audio, 30-second multi-shot scenes.",
     "overview": [
       "Seedance 2.5 is ByteDance Seed team's flagship video model, released on July 31, 2026. Where earlier clip generators produced a few seconds of silent footage, Seedance 2.5 generates up to 30 seconds of video with synchronized sound and multiple connected shots in a single pass — closer to a scene generator than a clip generator. It is the model most of our recent cinematic, action and lifestyle entries were made with.",
-      "The release centers on control: it accepts dozens of multimodal reference assets (images, video and audio), keeps characters and locations consistent across shots, and can edit a specific time range of an existing clip — changing a character, an action or a line of dialogue while leaving the rest untouched. A faster, cheaper Seedance 2.5 Flash variant followed on November 12, 2026. In our library the model leans heavily toward cinematic and realistic looks, with action, portrait and vlog-style prompts close behind."
-    ],
-    "facts": [
-      { "label": "Developer", "value": "ByteDance (Seed team)" },
-      { "label": "Released", "value": "July 31, 2026; Seedance 2.5 Flash on November 12, 2026" },
-      { "label": "Clip length", "value": "Up to 30 seconds in one pass, with native audio and multi-shot continuity" },
-      { "label": "References", "value": "Up to 50 multimodal reference assets, including green-screen and white-model references" },
-      { "label": "Editing", "value": "Timestamp-level region editing: modify a chosen segment's character, action, sound or plot while keeping continuity" },
-      { "label": "Languages", "value": "Native prompting in 10+ languages" },
-      { "label": "Where to use it", "value": "Jimeng (Dreamina), Doubao and the Volcano Engine / BytePlus API" }
+      "The release centers on control: it accepts dozens of multimodal reference assets (images, video and audio), keeps characters and locations consistent across shots, and can edit a specific time range of an existing clip — changing a character, an action or a line of dialogue while leaving the rest untouched. A faster Seedance 2.5 Flash variant followed on November 12, 2026. In our library the model leans heavily toward cinematic and realistic looks, with action, portrait and vlog-style prompts close behind."
     ],
     "tips": [
       {
@@ -29,7 +20,7 @@
         "body": "2.5 accepts many references at once. The cleanest prompts assign each asset a single role — face, outfit, location or motion — and say what it should NOT inherit from the image. That prevents the model from blending a wardrobe reference's background into your scene."
       },
       {
-        "title": "Draft cheap, finish high",
+        "title": "Draft first, finish high",
         "body": "Since September 2026 a Draft mode generates a 480p preview first and only renders the 1080p final once you are happy. Iterate on structure and timing at draft quality, then commit — the same workflow the Flash variant is built for."
       }
     ],
@@ -61,7 +52,7 @@
       },
       {
         "question": "What is Seedance 2.5 Flash?",
-        "answer": "Flash is the accelerated, lower-cost variant of Seedance 2.5, released November 12, 2026. It generates 4–30 second clips roughly twice as fast at a lower price, aimed at high-frequency iteration and draft workflows."
+        "answer": "Flash is the accelerated variant of Seedance 2.5, released November 12, 2026. It generates 4–30 second clips roughly twice as fast, aimed at high-frequency iteration and draft workflows."
       },
       {
         "question": "Where can I use Seedance 2.5?",
@@ -69,9 +60,18 @@
       }
     ],
     "sources": [
-      { "label": "ByteDance Seed — official model page", "url": "https://seed.bytedance.com/seedance" },
-      { "label": "Seedance 2.5 release specs and timeline (DataLearner)", "url": "https://www.datalearner.com/ai-models/pretrained-models/seedance-2-5" },
-      { "label": "Seedance 2.5 Flash release notes (Maverick Frame)", "url": "https://maverickframe.com/blog/seedance-latest-version/" }
+      {
+        "label": "ByteDance Seed — official model page",
+        "url": "https://seed.bytedance.com/seedance"
+      },
+      {
+        "label": "Seedance 2.5 release specs and timeline (DataLearner)",
+        "url": "https://www.datalearner.com/ai-models/pretrained-models/seedance-2-5"
+      },
+      {
+        "label": "Seedance 2.5 Flash release notes (Maverick Frame)",
+        "url": "https://maverickframe.com/blog/seedance-latest-version/"
+      }
     ]
   },
   "seedance2": {
@@ -80,14 +80,6 @@
     "overview": [
       "Seedance 2.0, released February 12, 2026, was the model that moved AI video from silent clips to unified audio-video generation: one model takes text, image, audio and video as input and produces multi-shot clips up to 15 seconds with sound generated together with the picture. It remains the largest single collection in our library, and the range is wide — cinematic action, fantasy battles, handheld vlog realism and tightly timed comedy beats.",
       "Because it understands references across modalities, the community built a distinct prompting dialect around it: asset handles like @image1 lock a character's face or a specific outfit, beat sheets with timestamps (0:01, 0:03, 0:08…) choreograph the action, and \"shot on an iPhone\" prefixes summon convincing handheld imperfections. Seedance 2.5 has since extended the same ideas to 30 seconds and timestamp-level editing, but 2.0's prompt patterns still transfer directly."
-    ],
-    "facts": [
-      { "label": "Developer", "value": "ByteDance (Seed team)" },
-      { "label": "Released", "value": "February 12, 2026" },
-      { "label": "Clip length", "value": "Up to 15 seconds, multi-shot, with native audio" },
-      { "label": "Inputs", "value": "Text, image, audio and video in one unified multimodal model" },
-      { "label": "Output", "value": "Up to 4K; C2PA watermarking and IP guardrails" },
-      { "label": "Where to use it", "value": "Doubao, Jimeng (Dreamina) and the Volcano Engine / BytePlus API" }
     ],
     "tips": [
       {
@@ -139,8 +131,14 @@
       }
     ],
     "sources": [
-      { "label": "ByteDance Seed — official model page", "url": "https://seed.bytedance.com/seedance" },
-      { "label": "Seedance 2.0 release and capability overview (Baidu Baike)", "url": "https://wapbaike.baidu.com/item/Seedance%202.0/68702783" }
+      {
+        "label": "ByteDance Seed — official model page",
+        "url": "https://seed.bytedance.com/seedance"
+      },
+      {
+        "label": "Seedance 2.0 release and capability overview (Baidu Baike)",
+        "url": "https://wapbaike.baidu.com/item/Seedance%202.0/68702783"
+      }
     ]
   },
   "pixverse": {
@@ -148,16 +146,7 @@
     "summary": "Browse copy-ready PixVerse V6 video prompts — image-to-video, dance and portrait clips with native audio, plus writing tips and full prompt text.",
     "overview": [
       "PixVerse V6 is the current clip-generation model from PixVerse (AIShi Technology), released March 31, 2026. It generates 1–15 second videos up to 1080p with native audio — dialogue, effects and ambience produced together with the picture — and can switch between wide, medium and close-up shots inside a single generation. A higher-fidelity V6 Max variant joined the family in October 2026.",
-      "V6's sweet spot is publish-ready social content: image-to-video portraits, dance clips synced to a beat, POV horror and product shots. The image-to-video and reference-to-video modes ranked second globally on Artificial Analysis's leaderboards at release, and the platform's free tier and low per-second pricing make it a common first stop for creators testing a prompt before rendering it on a pricier model. In our library, cinematic, action, fashion and dance prompts dominate the PixVerse collection."
-    ],
-    "facts": [
-      { "label": "Developer", "value": "PixVerse (AIShi Technology)" },
-      { "label": "Released", "value": "V6 on March 31, 2026; V6 Max in October 2026" },
-      { "label": "Clip length", "value": "1–15 seconds, billed per generated second" },
-      { "label": "Resolution", "value": "360p / 540p / 720p / 1080p" },
-      { "label": "Audio", "value": "Native dialogue, sound effects and ambience generated with the video" },
-      { "label": "Modes", "value": "Text-to-video, image-to-video, first/last-frame, and reference-to-video with 2–7 subject images" },
-      { "label": "Multi-shot", "value": "Wide / medium / close-up switching within one generation" }
+      "V6's sweet spot is publish-ready social content: image-to-video portraits, dance clips synced to a beat, POV horror and product shots. The image-to-video and reference-to-video modes ranked second globally on Artificial Analysis's leaderboards at release, and its range of resolution tiers makes it a common first stop for creators testing a prompt before committing to a final render. In our library, cinematic, action, fashion and dance prompts dominate the PixVerse collection."
     ],
     "tips": [
       {
@@ -174,7 +163,7 @@
       },
       {
         "title": "Draft at 360p/540p, deliver at 1080p",
-        "body": "Per-second pricing scales with resolution. The cheap tiers exist precisely for iteration: validate motion and timing at 360p or 540p, then re-render the keeper at 1080p. Review the audio take before publishing — native voice casting can still miss on multi-character scenes."
+        "body": "Resolution tiers exist for iteration: validate motion and timing at 360p or 540p, then re-render the keeper at 1080p. Review the audio take before publishing — native voice casting can still miss on multi-character scenes."
       }
     ],
     "examples": [
@@ -208,14 +197,23 @@
         "answer": "Yes — dialogue, sound effects and ambience are generated natively with the video. Describe the sounds you want inside the prompt; and review the result, because voice casting on multi-character scenes can still be inconsistent."
       },
       {
-        "question": "Is PixVerse free to use?",
-        "answer": "The PixVerse app offers a free credit tier, and API pricing is per generated second with cheaper 360p/540p drafts. That combination is why many creators prototype a prompt on PixVerse before rendering the final version elsewhere."
+        "question": "What resolutions does PixVerse V6 support?",
+        "answer": "V6 generates 1–15 second clips at 360p, 540p, 720p or 1080p, with native audio and multi-shot continuity. Lower resolution tiers are useful for validating motion and timing before a final 1080p render."
       }
     ],
     "sources": [
-      { "label": "PixVerse V6 — official model page", "url": "https://pixverse.ai/zh/model/pixverse-v6" },
-      { "label": "V6 / V6 Max workflow specs (ComfyUI docs)", "url": "https://docs.comfy.org/zh/tutorials/partner-nodes/pixverse/pixverse-v6" },
-      { "label": "V6 mode and pricing reference (Alibaba Cloud Model Studio)", "url": "https://help.aliyun.com/zh/model-studio/pixverse-v6-r2v" }
+      {
+        "label": "PixVerse V6 — official model page",
+        "url": "https://pixverse.ai/zh/model/pixverse-v6"
+      },
+      {
+        "label": "V6 / V6 Max workflow specs (ComfyUI docs)",
+        "url": "https://docs.comfy.org/zh/tutorials/partner-nodes/pixverse/pixverse-v6"
+      },
+      {
+        "label": "V6 mode reference (Alibaba Cloud Model Studio)",
+        "url": "https://help.aliyun.com/zh/model-studio/pixverse-v6-r2v"
+      }
     ]
   },
   "minimaxh3": {
@@ -224,15 +222,6 @@
     "overview": [
       "MiniMax H3 — also known as Hailuo 3 — is MiniMax's omni-modal video model, launched July 31, 2026, with the 33B-parameter H3-Base weights published under a community license on August 3, 2026. It reads text, images, video and audio as one context and generates video with native stereo sound, up to 2K resolution and 15 seconds per clip, making it the strongest open-weight video model released to date.",
       "What distinguishes H3 in practice is reference understanding: you can hand it up to 9 images, 3 video clips and 3 audio clips and describe how they relate — this face, that motion, this voice — instead of splitting the job across separate tools. Reviewers consistently highlight its motion-graphics discipline (stable on-screen text, restrained effects), which is why our H3 collection leans toward cinematic commercials, product shots, title reveals and stylized anime montages."
-    ],
-    "facts": [
-      { "label": "Developer", "value": "MiniMax (consumer app: Hailuo AI)" },
-      { "label": "Released", "value": "July 31, 2026; open weights August 3, 2026; faster H3 Max variant August 30, 2026" },
-      { "label": "Clip length", "value": "Up to 15 seconds (extendable to roughly 30 with the Extend tool)" },
-      { "label": "Output", "value": "Up to 2K at 24fps; 32kHz native stereo audio; aspect ratios from 21:9 to 9:16" },
-      { "label": "References", "value": "Up to 9 images + 3 video clips + 3 audio clips in one context" },
-      { "label": "Open weights", "value": "33B dense H3-Base transformer under the MiniMax H3 Community License" },
-      { "label": "Where to use it", "value": "Hailuo AI app, MiniMax open-platform API (model ID MiniMax-H3), or self-hosted weights" }
     ],
     "tips": [
       {
@@ -288,9 +277,18 @@
       }
     ],
     "sources": [
-      { "label": "MiniMax H3 — official model card", "url": "https://huggingface.co/MiniMaxAI/MiniMax-H3" },
-      { "label": "H3 / Hailuo 3 capability guide (OrcaRouter)", "url": "https://www.orcarouter.ai/zh-CN/blog/minimax-h3-hailuo-3-explained" },
-      { "label": "Open-weight deployment notes (RunPod)", "url": "https://www.runpod.io/blog/minimax-h3-the-open-weight-omni-modal-video-model-and-what-it-takes-to-run-it" }
+      {
+        "label": "MiniMax H3 — official model card",
+        "url": "https://huggingface.co/MiniMaxAI/MiniMax-H3"
+      },
+      {
+        "label": "H3 / Hailuo 3 capability guide (OrcaRouter)",
+        "url": "https://www.orcarouter.ai/zh-CN/blog/minimax-h3-hailuo-3-explained"
+      },
+      {
+        "label": "Open-weight deployment notes (RunPod)",
+        "url": "https://www.runpod.io/blog/minimax-h3-the-open-weight-omni-modal-video-model-and-what-it-takes-to-run-it"
+      }
     ]
   },
   "kling4flash": {
@@ -299,15 +297,6 @@
     "overview": [
       "Kling 4.0 Flash is the fast tier of Kling 4.0, Kuaishou's fourth-generation video model family. Flash opened to early users on September 28, 2026, and the full Kling 4.0 launched on October 15, 2026 — the release that doubled single-pass length to 30 seconds, added 4K HDR output, dual-channel stereo audio with lip-sync in more than 10 languages, and up to 10 keyframes plus an omni-reference stack of images, videos and subjects.",
       "Flash trades resolution for speed: 3–20 second clips at 720p, with the same reference-control DNA as the full model. That makes it the iteration workhorse of the Kling family — and our early Kling 4.0 entries show exactly what the family is being used for: reference-locked character action, comedy sketches with precise timing, and found-footage creature shots. Prompts written for Flash carry straight over to full Kling 4.0 when you need the 4K finish."
-    ],
-    "facts": [
-      { "label": "Developer", "value": "Kuaishou (Kling AI)" },
-      { "label": "Released", "value": "Flash early access September 28, 2026; full Kling 4.0 October 15, 2026" },
-      { "label": "Flash output", "value": "3–20 second clips at 720p (8-bit SDR)" },
-      { "label": "Full Kling 4.0", "value": "3–30 seconds, up to 4K HDR, dual-channel stereo audio with multilingual lip-sync" },
-      { "label": "Control", "value": "Up to 10 keyframes; omni-reference combining images, videos and subjects; prompt input up to 8,000 tokens" },
-      { "label": "Editing", "value": "Add / modify / remove subjects and backgrounds; adjust style, weather and color; replicate a reference video's camera language" },
-      { "label": "Where to use it", "value": "klingai.com, with API access rolling out" }
     ],
     "tips": [
       {
@@ -324,7 +313,7 @@
       },
       {
         "title": "Iterate on Flash, finish on 4.0",
-        "body": "Flash renders 720p faster and cheaper; the full model adds 4K HDR, stereo audio and the 30-second ceiling. Validate blocking and timing on Flash, then re-run the winning prompt on Kling 4.0 for delivery."
+        "body": "Flash renders 720p faster; the full model adds 4K HDR, stereo audio and the 30-second ceiling. Validate blocking and timing on Flash, then re-run the winning prompt on Kling 4.0 for delivery."
       }
     ],
     "examples": [
@@ -347,7 +336,7 @@
     "faq": [
       {
         "question": "What is Kling 4.0 Flash?",
-        "answer": "Flash is the fast variant of Kuaishou's Kling 4.0 family, in early access from September 28, 2026. It generates 3–20 second clips at 720p with text, image and omni-reference inputs, trading resolution for speed and lower cost."
+        "answer": "Flash is the fast variant of Kuaishou's Kling 4.0 family, in early access from September 28, 2026. It generates 3–20 second clips at 720p with text, image and omni-reference inputs, trading resolution for speed."
       },
       {
         "question": "How is Kling 4.0 different from Kling 3.0?",
@@ -363,9 +352,18 @@
       }
     ],
     "sources": [
-      { "label": "Kling 4.0 launch announcement (GlobeNewswire)", "url": "https://www.globenewswire.com/news-release/2026/10/16/3382768/0/en/kling-ai-officially-launches-next-generation-kling-4-0-raising-the-bar-for-professional-grade-video-models.html" },
-      { "label": "Kling 4.0 feature breakdown (AI-bot)", "url": "https://ai-bot.cn/kling-4-0/" },
-      { "label": "Flash vs full model specs (SeedVideo AI)", "url": "https://www.seeddance.io/zh/models/kling-4-0" }
+      {
+        "label": "Kling 4.0 launch announcement (GlobeNewswire)",
+        "url": "https://www.globenewswire.com/news-release/2026/10/16/3382768/0/en/kling-ai-officially-launches-next-generation-kling-4-0-raising-the-bar-for-professional-grade-video-models.html"
+      },
+      {
+        "label": "Kling 4.0 feature breakdown (AI-bot)",
+        "url": "https://ai-bot.cn/kling-4-0/"
+      },
+      {
+        "label": "Flash vs full model specs (SeedVideo AI)",
+        "url": "https://www.seeddance.io/zh/models/kling-4-0"
+      }
     ]
   }
 }

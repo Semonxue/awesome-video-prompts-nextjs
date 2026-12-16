@@ -22,6 +22,7 @@ import {
   buildFaqSchema,
 } from '@/lib/content-pages';
 import { getModelEditorial, mergeEditorialFaq } from '@/lib/model-editorial';
+import { getModelCapabilities } from '@/lib/model-specs';
 import { SITE_URL } from '@/lib/site';
 
 /**
@@ -105,10 +106,9 @@ export async function ModelPageView({ locale, model, page, tag }: Props) {
   // 依据 docs/research-model-tag-pages-as-content-pages.md 与
   // docs/SEO-STATUS-AND-COST-NEUTRAL-PLAN-2026-10-18.md §6.4。
   //
-  // ⚠️ 不写"参数规格表"（时长/分辨率/参考输入数）：
-  //    调研文档建议从官方 API schema 派生，但本站 data/models.yaml 只有 name 字段，
-  //    **没有规格数据源** —— 写出来就是编造，会踩 scaled content abuse 红线。
-  //    只写能从 D1 实际数据算出来的事实。
+  // ⚠️ 规格/能力表不从这里派生：2026-12-16 起统一走 data/model-specs.json
+  //    （逐条带官方/多来源出处，测试锁「≥4 条 + 有来源 + 不写价格」）。
+  //    这里仍只写能从 D1 实际数据算出来的事实。
   //
   // ⚠️ 带 ?tag= 筛选的变体页不输出完整内容：
   //    筛选变体与主页面内容高度重叠 → 触发 doorway abuse
@@ -148,6 +148,9 @@ export async function ModelPageView({ locale, model, page, tag }: Props) {
   // 有编辑内容时，模板化的 tag-overview 段不再输出（其数字与交叉链已由
   // 编辑导语 + 顶部 tag tabs + 数据派生导语覆盖），避免同页两套重复导语。
   const editorial = isMainVariant && page === 1 ? getModelEditorial(model) : null;
+  const modelCapabilities = isMainVariant && page === 1 ? getModelCapabilities(model) : null;
+  const reviewedAt = editorial?.reviewedAt ?? modelCapabilities?.reviewedAt;
+  const specSources = editorial?.sources ?? modelCapabilities?.sources ?? [];
   const pageFaq = editorial ? mergeEditorialFaq(editorial.faq, modelFaq) : modelFaq;
 
   // 结构化数据只在「主变体 + 第 1 页」输出
@@ -293,26 +296,36 @@ export async function ModelPageView({ locale, model, page, tag }: Props) {
             docs/SEO-STATUS-AND-COST-NEUTRAL-PLAN-2026-10-18.md §6.4。
             内容全部由本页数据派生（零虚构、零新增 D1 查询）。
             带 ?tag= 筛选的变体页不输出（避免与主页面重复 → doorway abuse）。 */}
-        {/* 2026-11-21：热门模型的编辑性内容（独特导语 + 核实事实 + 写作技巧 +
-            精选示例点评 + 独特 FAQ）。数据源 data/model-content.json 静态 import，
-            零新增运行时查询。库内实时数字仍由下方 modelIntro 数据派生段提供。 */}
-        {isMainVariant && editorial && (
+        {/* 2026-11-21：热门模型的编辑性内容（独特导语 + 写作技巧 + 精选示例点评 + FAQ）。
+            2026-12-16：能力/规格表拆到 data/model-specs.json（model-specs.ts），
+            任何有规格数据的模型（含 0 条 prompt 的新模型）都能输出「介绍 + 规格」。
+            两个数据源都是静态 import，零新增运行时查询；库内实时数字仍由 modelIntro 提供。 */}
+        {isMainVariant && (editorial || modelCapabilities) && (
           <section className="content-page-body" aria-label={t('aboutThisModel', { model: modelName })}>
             <h2 className="content-page-body__title">{t('aboutThisModel', { model: modelName })}</h2>
-            {editorial.overview.map((para, i) => (
-              <p key={i} className="content-page-body__para">
-                {para}
-              </p>
-            ))}
+            {editorial ? (
+              editorial.overview.map((para, i) => (
+                <p key={i} className="content-page-body__para">
+                  {para}
+                </p>
+              ))
+            ) : (
+              <p className="content-page-body__para">{modelCapabilities!.summary}</p>
+            )}
 
-            <dl className="model-facts">
-              {editorial.facts.map((f) => (
-                <div key={f.label} className="model-facts__row">
-                  <dt className="model-facts__label">{f.label}</dt>
-                  <dd className="model-facts__value">{f.value}</dd>
-                </div>
-              ))}
-            </dl>
+            {modelCapabilities && (
+              <>
+                <h3 className="content-page-body__subtitle">{t('capabilitiesTitle')}</h3>
+                <dl className="model-facts">
+                  {modelCapabilities.specs.map((spec) => (
+                    <div key={spec.label} className="model-facts__row">
+                      <dt className="model-facts__label">{spec.label}</dt>
+                      <dd className="model-facts__value">{spec.value}</dd>
+                    </div>
+                  ))}
+                </dl>
+              </>
+            )}
 
             {modelIntro.map((para, i) => (
               <p key={`lib-${i}`} className="content-page-body__para">
@@ -320,27 +333,31 @@ export async function ModelPageView({ locale, model, page, tag }: Props) {
               </p>
             ))}
 
-            <h3 className="content-page-body__subtitle">{t('promptTipsTitle', { model: modelName })}</h3>
-            <div className="model-tips">
-              {editorial.tips.map((tip) => (
-                <div key={tip.title} className="model-tips__item">
-                  <h4 className="model-tips__title">{tip.title}</h4>
-                  <p className="model-tips__body">{tip.body}</p>
+            {editorial && (
+              <>
+                <h3 className="content-page-body__subtitle">{t('promptTipsTitle', { model: modelName })}</h3>
+                <div className="model-tips">
+                  {editorial.tips.map((tip) => (
+                    <div key={tip.title} className="model-tips__item">
+                      <h4 className="model-tips__title">{tip.title}</h4>
+                      <p className="model-tips__body">{tip.body}</p>
+                    </div>
+                  ))}
                 </div>
-              ))}
-            </div>
 
-            <h3 className="content-page-body__subtitle">{t('featuredTitle', { model: modelName })}</h3>
-            <div className="model-examples">
-              {editorial.examples.map((ex) => (
-                <article key={ex.slug} className="model-examples__item">
-                  <h4 className="model-examples__title">
-                    <Link href={`/${locale}/prompts/${ex.slug}`}>{ex.title}</Link>
-                  </h4>
-                  <p className="model-examples__comment">{ex.comment}</p>
-                </article>
-              ))}
-            </div>
+                <h3 className="content-page-body__subtitle">{t('featuredTitle', { model: modelName })}</h3>
+                <div className="model-examples">
+                  {editorial.examples.map((ex) => (
+                    <article key={ex.slug} className="model-examples__item">
+                      <h4 className="model-examples__title">
+                        <Link href={`/${locale}/prompts/${ex.slug}`}>{ex.title}</Link>
+                      </h4>
+                      <p className="model-examples__comment">{ex.comment}</p>
+                    </article>
+                  ))}
+                </div>
+              </>
+            )}
 
             {pageFaq.length > 0 && (
               <div className="content-page-faq">
@@ -354,26 +371,28 @@ export async function ModelPageView({ locale, model, page, tag }: Props) {
               </div>
             )}
 
-            <p className="model-editorial-meta">
-              {t('editorialReviewed', { date: editorial.reviewedAt })}
-              {editorial.sources.length > 0 && (
-                <>
-                  {' · '}
-                  {editorial.sources.map((s, i) => (
-                    <span key={s.url}>
-                      {i > 0 && ', '}
-                      <a href={s.url} target="_blank" rel="noopener noreferrer">
-                        {s.label}
-                      </a>
-                    </span>
-                  ))}
-                </>
-              )}
-            </p>
+            {reviewedAt && (
+              <p className="model-editorial-meta">
+                {t('editorialReviewed', { date: reviewedAt })}
+                {specSources.length > 0 && (
+                  <>
+                    {' · '}
+                    {specSources.map((s, i) => (
+                      <span key={s.url}>
+                        {i > 0 && ', '}
+                        <a href={s.url} target="_blank" rel="noopener noreferrer">
+                          {s.label}
+                        </a>
+                      </span>
+                    ))}
+                  </>
+                )}
+              </p>
+            )}
           </section>
         )}
 
-        {isMainVariant && !editorial && modelIntro.length > 0 && (
+        {isMainVariant && !editorial && !modelCapabilities && modelIntro.length > 0 && (
           <section className="content-page-body" aria-label={t('aboutThisModel', { model: modelName })}>
             <h2 className="content-page-body__title">{t('aboutThisModel', { model: modelName })}</h2>
             {modelIntro.map((para, i) => (

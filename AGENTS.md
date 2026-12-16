@@ -85,6 +85,18 @@ D1 实测该 tag 真值是 seedance2 2854 / seedance25 1074 / kling3 326，
 - "so what you paste is always the full version" ——
   `/api/prompt/[slug]` 网络失败会降级成摘要，不是"总是全文"
 
+## 模型页能力/规格数据（2026-12-16）
+
+- 主流模型的能力/规格在 `data/model-specs.json`（23 个模型），由 `src/lib/model-specs.ts` 读取，
+  `ModelPageView.tsx` 在模型页「About」段渲染：`summary` + 规格表 + `sources` + 核实日期。
+- 条目形如 `{ reviewedAt, summary, specs: [{ label, value }], sources: [{ label, url }] }`。
+  规格以官方文档为准；官方未公布而来自第三方的必须写 "Reported …" 并标明来源。
+- **用户明确要求：不要写价格 / 计费 / credits**；`model-specs.test.ts` 用正则锁死，
+  同时要求覆盖 ≥15 个主流模型、每个 slug 都在 `data/models.yaml`、≥4 条规格、≥1 个 https 来源。
+- 编辑性内容（导语 / 写作技巧 / 精选示例 / FAQ）仍在 `data/model-content.json`；
+  原来的 `facts` 字段已迁移到 `data/model-specs.json`，不要再往 model-content 加规格。
+- 新模型上线：先加 `data/models.yaml` + `tools/collect.py` 关键词，再加一条 model-specs 条目。
+
 ## Next.js 版本支持窗口（2026-10-22 踩坑，时间炸弹）
 
 OpenNext 在 `build:cf` 时会检查 Next.js major 是否还在官方支持窗口内，**不在就直接 `exit(1)`**，

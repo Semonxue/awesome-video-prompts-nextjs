@@ -26,7 +26,6 @@ describe('model-content.json 数据完整性', () => {
     expect(e).not.toBeNull();
     expect(e.reviewedAt).toMatch(/^\d{4}-\d{2}-\d{2}$/);
     expect(e.overview.length).toBeGreaterThanOrEqual(2);
-    expect(e.facts.length).toBeGreaterThanOrEqual(4);
     expect(e.tips.length).toBeGreaterThanOrEqual(3);
     expect(e.examples.length).toBe(3);
     expect(e.faq.length).toBeGreaterThanOrEqual(3);
