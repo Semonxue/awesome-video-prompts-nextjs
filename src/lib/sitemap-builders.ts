@@ -30,6 +30,11 @@ import { locales } from '@/i18n/request';
 import { SEO_INDEXABLE_LOCALES } from '@/lib/seo';
 import { SITE_URL } from '@/lib/site';
 import { toW3CDate } from '@/lib/date';
+import {
+  CURATED_PROMPT_MIN_CHARS,
+  CURATED_PROMPT_LIMIT,
+  TAG_MIN_INDEXABLE_PROMPTS,
+} from '@/lib/curated';
 
 export const dynamic = 'force-dynamic';
 export const revalidate = 86400;
@@ -91,25 +96,30 @@ export const SITEMAP_PROMPT_LOCALES: ReadonlyArray<(typeof locales)[number]> = [
 export const SUBMIT_PROMPT_DETAIL_PAGES = false;
 
 /**
- * 精选详情页提交（2026-11-21）
+ * 精选详情页提交（2026-11-21；2026-12-16 改为稳定阈值闸门）
  *
- * 全量提交仍然关闭（上面的开关），但把**质量最高的一小批**详情页重新送进 sitemap：
- *   - 闸门：description ≥ 600 字符（完整提示词正文，不是摘要壳）且至少 1 个 tag
- *   - 上限 300 条，按 prompt_date 取最新 —— 与模型页编辑内容推荐的示例同批质量线
+ * 全量提交仍然关闭（上面的开关），但把**质量最高的一小批**详情页送进 sitemap：
+ *   - 闸门只有一个：`LENGTH(description) >= CURATED_PROMPT_MIN_CHARS`
+ *     且有至少 1 个 tag（判据与常量在 src/lib/curated.ts —— 索引资格的唯一真源）
  *   - 携带真实 updatedAt 作为 lastmod
  *
- * 为什么现在敢开一小口：
- *   2026-10-15 关掉全量是因为 87% 是零需求长尾；但「正文完整 + 有分类 + 最新」
- *   的头部条目是站点最好的内容资产，模型页精选示例也在给它们导内链。
- *   300 条对抓取预算的压力可忽略（Googlebot 当前仅占请求 0.057%），
- *   详情页 HTML 走 ISR + CDN HIT，Worker CPU 增量趋近零。
+ * ⚠️ 2026-12-16 改掉了 11-21 的「按 prompt_date 取最新 300 条」：
+ *   12 月 16 天就新增 295 条 prompt → 那个 300 条集合每两周整套换一茬，
+ *   Google 每次读 sitemap 都看到另一批 URL，站点根本没有稳定的"最佳 300"。
+ *   改成正文长度阈值后集合稳定了（2026-12-16 实测：≥7,578 字且有 tag 恰好 300 条）。
  *
- * 观察口径：上线 2–4 周后看 GSC 这批 URL 的收录率。
- *   收录率明显高于全站基线 → 可逐步放大上限；仍全拒 → 改回 false 即可。
+ * ⚠️ 同日加的另一半：**不在精选集里的详情页一律 noindex, follow**
+ *   （见 `src/app/[locale]/prompts/[slug]/page.tsx`）。
+ *   2026-12-16 GSC 实测 Indexed = 1 / Crawled-not-indexed = 9,321，
+ *   Googlebot 90 天 HTML 抓取约 830 次（≈9 页/天）——
+ *   把抓取预算摊在 9,700 个 URL 上等于每个 URL 几年轮不到一次重爬。
+ *   收敛到 ~600 个页面（300 精选 + 259 tag + 28 model + 4 静态）之后，
+ *   抓取才能集中在真正值得索引的页面上。
+ *
+ * 回滚方式：把这里改回 false 即可（子表从 index 消失）；
+ *   详情页 noindex 由 `src/lib/curated.ts` 的 `isCuratedPrompt` 控制。
  */
 export const SUBMIT_CURATED_PROMPT_PAGES = true;
-export const CURATED_PROMPT_LIMIT = 300;
-export const CURATED_MIN_DESC_LENGTH = 600;
 
 /**
  * 子表清单：由开关推导，不是手写数组。
@@ -144,6 +154,8 @@ interface SlugRow {
 }
 interface TagRow {
   slug: string;
+  /** 该 tag 下 published prompt 数（用于薄 tag 过滤） */
+  count: number;
 }
 interface ModelRow {
   slug: string;
@@ -170,7 +182,11 @@ export function toPromptSitemapRows(
  *   不再需要给详情页让位。
  */
 export function toTagSitemapRows(tags: TagRow[]): MetadataRoute.Sitemap {
-  return tags.flatMap((tag) =>
+  // 2026-12-16：薄 tag 不提交（< TAG_MIN_INDEXABLE_PROMPTS 条 prompt）。
+  // 实测 350 个 tag 里 91 个 < 5 条（59 个 < 3 条）—— 它们全是零检索价值的薄页，
+  // 却占了 sitemap 的 26%。阈值与依据见 src/lib/curated.ts。
+  const indexable = tags.filter((tag) => tag.count >= TAG_MIN_INDEXABLE_PROMPTS);
+  return indexable.flatMap((tag) =>
     SEO_INDEXABLE_LOCALES.map((locale) => ({
       url: `${SITE_URL}/${locale}/tags/${tag.slug}`,
       changeFrequency: 'weekly' as const,
@@ -206,7 +222,7 @@ export async function buildPromptsSitemap(locale: (typeof locales)[number]): Pro
   return getCachedData(`${CACHE_KEYS.sitemapOutput}-prompts-${locale}`, async () => {
     const rows = SUBMIT_PROMPT_DETAIL_PAGES
       ? await listAllSlugsForSitemap()
-      : await listCuratedPromptsForSitemap(CURATED_PROMPT_LIMIT, CURATED_MIN_DESC_LENGTH);
+      : await listCuratedPromptsForSitemap(CURATED_PROMPT_LIMIT, CURATED_PROMPT_MIN_CHARS);
     return toPromptSitemapRows(rows, locale);
   });
 }

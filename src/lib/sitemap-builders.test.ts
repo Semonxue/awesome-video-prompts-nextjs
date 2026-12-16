@@ -14,12 +14,16 @@ import { join } from 'node:path';
 import { locales } from '@/i18n/request';
 import { SEO_INDEXABLE_LOCALES } from '@/lib/seo';
 import {
+  CURATED_PROMPT_LIMIT,
+  CURATED_PROMPT_MIN_CHARS,
+  TAG_MIN_INDEXABLE_PROMPTS,
+  isCuratedPrompt,
+} from '@/lib/curated';
+import {
   SITEMAP_CHILDREN,
   SITEMAP_PROMPT_LOCALES,
   SUBMIT_PROMPT_DETAIL_PAGES,
   SUBMIT_CURATED_PROMPT_PAGES,
-  CURATED_PROMPT_LIMIT,
-  CURATED_MIN_DESC_LENGTH,
   toTagSitemapRows,
   toModelSitemapRows,
   toPromptSitemapRows,
@@ -60,7 +64,30 @@ describe('sitemap 拆分结构', () => {
   it('精选提交的闸门保持保守（上限与正文长度线不许悄悄放大）', () => {
     // 放大前先按 sitemap-builders.ts 注释里的口径看 GSC 收录率
     expect(CURATED_PROMPT_LIMIT).toBeLessThanOrEqual(500);
-    expect(CURATED_MIN_DESC_LENGTH).toBeGreaterThanOrEqual(400);
+    // 2026-12-16：闸门从 600 收紧到 7,578（全站最长 300 条的正文长度下限）
+    expect(CURATED_PROMPT_MIN_CHARS).toBeGreaterThanOrEqual(7578);
+  });
+
+  it('2026-12-16：薄 tag 不进 sitemap（count < TAG_MIN_INDEXABLE_PROMPTS）', () => {
+    const rows = toTagSitemapRows([
+      { slug: 'cinematic', count: 5000 },
+      { slug: 'donut', count: 1 },
+      { slug: 'tiny', count: TAG_MIN_INDEXABLE_PROMPTS - 1 },
+      { slug: 'edge', count: TAG_MIN_INDEXABLE_PROMPTS },
+    ]);
+    const urls = rows.map((r) => r.url).join(' ');
+    expect(urls).not.toContain('/tags/donut');
+    expect(urls).not.toContain('/tags/tiny');
+    expect(urls).toContain('/tags/cinematic');
+    expect(urls).toContain('/tags/edge');
+  });
+
+  it('2026-12-16：精选判据 —— 正文够长且有 tag 才进精选', () => {
+    const long = 'a'.repeat(CURATED_PROMPT_MIN_CHARS);
+    expect(isCuratedPrompt({ description: long, tags: [{ slug: 'x' }] })).toBe(true);
+    expect(isCuratedPrompt({ description: 'a'.repeat(CURATED_PROMPT_MIN_CHARS - 1), tags: [{ slug: 'x' }] })).toBe(false);
+    // 没有 tag 的长正文也不进精选（SQL 条件的 EXISTS(prompt_tags)）
+    expect(isCuratedPrompt({ description: long, tags: [] })).toBe(false);
   });
 
   it('退出提交面 ≠ 封死：详情页子表 route 仍在，改开关即可一键恢复', () => {
@@ -80,7 +107,10 @@ describe('sitemap 拆分结构', () => {
 
 describe('sitemap lastModified 策略（P2-2）', () => {
   // 测纯映射函数，不碰 D1/R2
-  const tags = [{ slug: 'cinematic' }, { slug: 'urban' }];
+  const tags = [
+    { slug: 'cinematic', count: 5000 },
+    { slug: 'urban', count: 100 },
+  ];
   const models = [{ slug: 'seedance25' }];
 
   it('tag 页不输出 lastModified（消除「全站每天在变」信号）', () => {
@@ -117,7 +147,9 @@ describe('sitemap lastModified 策略（P2-2）', () => {
     const enModel = toModelSitemapRows([{ slug: 'seedance25' }]).find((r) =>
       r.url.includes('/en/models/'),
     )!;
-    const enTag = toTagSitemapRows([{ slug: 'cinematic' }]).find((r) => r.url.includes('/en/tags/'))!;
+    const enTag = toTagSitemapRows([{ slug: 'cinematic', count: 5000 }]).find((r) =>
+      r.url.includes('/en/tags/'),
+    )!;
     // model 是唯一有真实搜索量的一类（seedance 2.0 video prompt 这类词有人搜）
     expect(enModel.priority).toBe(1.0);
     expect(enTag.priority).toBe(0.9);

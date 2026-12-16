@@ -24,6 +24,7 @@ import { AGG_CACHE_KEYS, readAggregateCache, type CountsCache } from '@/db/aggre
 import { tagHref, modelHref } from '@/lib/format';
 import { SITE_URL, SITE_BRAND, DEFAULT_OG_IMAGE } from '@/lib/site';
 import { buildSeoAlternates, seoRobots } from '@/lib/seo';
+import { isCuratedPrompt } from '@/lib/curated';
 import { toW3CDate } from '@/lib/date';
 
 
@@ -96,7 +97,13 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       languages: buildSeoAlternates((loc) => `${SITE_URL}/${loc}/prompts/${slug}`),
     },
     // 2026-10-18：只有 en 参与 SEO，zh/ja 一律 noindex,follow（见 src/lib/seo.ts）
-    robots: seoRobots(locale),
+    // 2026-12-16：en 的详情页也只在「精选集」里才可索引 —— 其余一律 noindex, follow。
+    //   依据：GSC 12-16 实测 Indexed=1 / Crawled-not-indexed=9,321；
+    //   Googlebot 90 天 HTML 抓取 ~830 次（≈9 页/天），抓取预算摊在 9,700 个 URL 上
+    //   等于每个 URL 几年轮不到一次重爬。可索引面收敛到 ~600 页
+    //   （300 精选 + 259 个 ≥5 条的 tag + 28 model + 4 静态），
+    //   判据唯一真源 = src/lib/curated.ts 的 isCuratedPrompt（与 sitemap SQL 一致）。
+    robots: seoRobots(locale, { noindex: !isCuratedPrompt(prompt) }),
     openGraph: {
       title: metaTitle,
       description,

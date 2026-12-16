@@ -13,7 +13,18 @@ export async function listAllSlugsForSitemap(): Promise<Array<{ slug: string; up
 }
 
 /**
- * 精选详情页 sitemap（2026-11-21）：只取「完整提示词正文 + 至少 1 个 tag」的最新 N 条。
+ * 精选详情页 sitemap（2026-11-21 新增；2026-12-16 改为稳定阈值闸门）
+ *
+ * 闸门：LENGTH(description) >= minDescLength 且至少 1 个 tag ——
+ * 阈值与依据见 src/lib/curated.ts（索引资格的唯一真源，详情页 noindex 也读它）。
+ *
+ * ⚠️ 排序：正文长度 DESC、slug ASC（确定性）—— **不再按 prompt_date DESC**。
+ *   11-21 ~ 12-16 是按日期取最新 300 条，而 12 月 16 天就新增 295 条 prompt →
+ *   精选集合每两周整套换一茬，Google 每次读 sitemap 都是另一批 URL，
+ *   "站点最好的 300 条"根本不固定。改成长度排序后：
+ *     - 今天的精选 = 全站正文最长的 300 条（长度下限 7,578 字，D1 实测）
+ *     - 新 prompt 只有正文本身够长才进入，不会因"日期新"就轮进来
+ *     - slug 作 tie-break → 同一批数据每次结果完全一致
  *
  * 与 listAllSlugsForSitemap 的区别：质量闸门在 SQL 里完成，单条查询，
  * 只在构建 prompts sitemap 时调用（结果走 getCachedData + 8h 边缘缓存），
@@ -35,7 +46,7 @@ export async function listCuratedPromptsForSitemap(
         sql`EXISTS (SELECT 1 FROM prompt_tags pt WHERE pt.prompt_id = ${prompts.id})`,
       ),
     )
-    .orderBy(desc(prompts.promptDate))
+    .orderBy(desc(sql`LENGTH(${prompts.description})`), asc(prompts.slug))
     .limit(limit);
   return rows;
 }
@@ -53,7 +64,7 @@ export async function listCuratedPromptsForSitemap(
  * 部署目标：Cloudflare Workers via OpenNext
  */
 
-import { eq, and, inArray, like, or, sql, desc, ne, lt, gt } from 'drizzle-orm';
+import { eq, and, inArray, like, or, sql, desc, asc, ne, lt, gt } from 'drizzle-orm';
 import { alias } from 'drizzle-orm/sqlite-core';
 import { getCloudflareContext } from '@opennextjs/cloudflare';
 import type { PromptCardData, ModelRef, TagRef } from '@/components/types';

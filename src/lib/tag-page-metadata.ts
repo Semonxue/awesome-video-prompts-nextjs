@@ -2,6 +2,7 @@ import { getTranslations } from 'next-intl/server';
 import { listAllTags } from '@/db/queries';
 import { SITE_URL, DEFAULT_OG_IMAGE } from '@/lib/site';
 import { buildSeoAlternates, seoRobots } from '@/lib/seo';
+import { TAG_MIN_INDEXABLE_PROMPTS } from '@/lib/curated';
 
 /**
  * tag 页 metadata 共享构造（2026-10-08 P1-1）
@@ -33,6 +34,11 @@ export async function buildTagMetadata({ locale, tag, page }: Args) {
   const displayName = hit?.name ?? tag;
   const count = hit?.count ?? 0;
 
+  // 2026-12-16：薄 tag 页 noindex, follow —— 与 sitemap 口径一致
+  // （不进 sitemap 的页不该被索引；实测 350 个 tag 里 91 个 < 5 条，
+  //   其中 59 个 < 3 条。阈值/依据见 src/lib/curated.ts）
+  const isThin = count < TAG_MIN_INDEXABLE_PROMPTS;
+
   const path = (loc: string) =>
     page === 1
       ? `${SITE_URL}/${loc}/tags/${tag}`
@@ -49,7 +55,7 @@ export async function buildTagMetadata({ locale, tag, page }: Args) {
       languages: buildSeoAlternates(path),
     },
     // 2026-10-18：只有 en 参与 SEO，zh/ja 一律 noindex,follow（见 src/lib/seo.ts）
-    robots: seoRobots(locale),
+    robots: seoRobots(locale, { noindex: isThin }),
     openGraph: {
       title: t('tagTitle', { name: displayName }),
       description: t('tagDescription', { name: displayName, count }),
